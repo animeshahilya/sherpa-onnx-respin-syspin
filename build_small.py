@@ -40,9 +40,10 @@ RHASSPY = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
 MIN_SIZE = 1024  # scalars and shape constants stay as they are
 
 
-def _weights(model):
+def _weights(model, matmul=False):
     """initializer -> axis of its output channels, for Conv / ConvTranspose
-    weights and embeddings, looking through an fp16 weight's widening Cast."""
+    weights and embeddings, looking through an fp16 weight's widening Cast;
+    with matmul, also MatMul / Gemm weights (transformer voices: Pocket TTS)."""
     inits = {t.name for t in model.graph.initializer}
     via = {n.output[0]: n.input[0] for n in model.graph.node
            if n.op_type == "Cast" and n.input[0] in inits}
@@ -56,6 +57,11 @@ def _weights(model):
                 axis = 1  # [in, out, k]
         elif n.op_type == "Gather":
             name, axis = n.input[0], 0  # one scale per symbol
+        elif matmul and n.op_type == "MatMul":
+            name, axis = n.input[1], 1  # [in, out]
+        elif matmul and n.op_type == "Gemm":
+            trans_b = next((a.i for a in n.attribute if a.name == "transB"), 0)
+            name, axis = n.input[1], 0 if trans_b else 1
         else:
             continue
         if name in half:
@@ -207,13 +213,13 @@ def _name_decoder(model):
     return True
 
 
-def quantize(src, dst, half_decoder=False):
+def quantize(src, dst, half_decoder=False, matmul=False):
     model = onnx.load(str(src))
     _name_decoder(model)
     if half_decoder:
         _fold_upcasts(model)
         _half_decoder(model)
-    targets = _weights(model)
+    targets = _weights(model, matmul)
     inits, widen = [], {}
     for t in model.graph.initializer:
         a = numpy_helper.to_array(t)

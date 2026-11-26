@@ -30,7 +30,8 @@ CACHE = BASE / "sample_models"
 LOCAL = {"syspin-v2": BASE / "release_assets_syspin_v2", "rasa-v2": BASE / "release_assets_rasa_v2",
          "piper-v2": BASE / "release_assets_piper", "compact-v1": BASE / "release_assets_compact",
          "int8-v1": BASE / "release_assets_int8", "int8-v3": BASE / "release_assets_int8_v3",
-         "tinyvoca-v1": BASE / "release_assets_tinyvoca"}
+         "tinyvoca-v1": BASE / "release_assets_tinyvoca", "int8-v4": BASE / "release_assets_int8_v4",
+         "tinyurdu-v1": BASE / "release_assets_tinyurdu"}
 # Mirrors PiperVoiceConfig.HISSY and PiperAudio (TrebleCut, quiet start).
 HISSY = {"gu_IN-hetal-medium", "gu_IN-hetal-compact", "en_IN-priya-medium", "en_IN-priya-compact",
          "en_US-ljspeech-high", "en_US-ljspeech-compact"}
@@ -125,8 +126,13 @@ def main():
         sess = ort.InferenceSession(str(model), providers=["CPUExecutionProvider"])
         inf = cfg.get("inference", {})
         if cfg.get("phoneme_type") == "tiny_voca":
-            import build_tinyvoca
-            tok, st = build_tinyvoca.tokenize(ipa(espeak, cfg["espeak"]["voice"], text), cfg["phoneme_id_map"])
+            text_ipa = ipa(espeak, cfg["espeak"]["voice"], text)
+            if "replace" in cfg.get("tiny_voca", {}):  # a fine-tune for another language (tiny-urdu-tts)
+                import build_tinyurdu
+                tok, st = build_tinyurdu.tokenize(text_ipa, cfg)
+            else:
+                import build_tinyvoca
+                tok, st = build_tinyvoca.tokenize(text_ipa, cfg["phoneme_id_map"])
             one = lambda v: np.array([v], np.float32)
             feed = {"tokens": np.array([tok], np.int64), "stress": np.array([st], np.int64),
                     "voice": np.array([cfg["default_speaker_id"]], np.int64), "speed": one(1.0),
