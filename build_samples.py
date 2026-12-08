@@ -12,6 +12,7 @@ voices the app gives it. One <key>.mp3 per catalog key.
 """
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -31,7 +32,11 @@ LOCAL = {"syspin-v2": BASE / "release_assets_syspin_v2", "rasa-v2": BASE / "rele
          "piper-v2": BASE / "release_assets_piper", "compact-v1": BASE / "release_assets_compact",
          "int8-v1": BASE / "release_assets_int8", "int8-v3": BASE / "release_assets_int8_v3",
          "tinyvoca-v1": BASE / "release_assets_tinyvoca", "int8-v4": BASE / "release_assets_int8_v4",
-         "tinyurdu-v1": BASE / "release_assets_tinyurdu"}
+         "tinyurdu-v1": BASE / "release_assets_tinyurdu", "tinyru-v1": BASE / "release_assets_tinyru",
+         "tinyvc-v1": BASE / "release_assets_tinyvc",
+         "tinyindic-v1": BASE / "release_assets_tinyindic"}
+# RL10x/tiny-voca-indic-30m checkout (its front end, text_m22), for the Indic voices
+INDIC_REPO = os.environ.get("TINY_INDIC_REPO", "C:/tmp/rl10x-indic-87dac47")
 # Mirrors PiperVoiceConfig.HISSY and PiperAudio (TrebleCut, quiet start).
 HISSY = {"gu_IN-hetal-medium", "gu_IN-hetal-compact", "en_IN-priya-medium", "en_IN-priya-compact",
          "en_US-ljspeech-high", "en_US-ljspeech-compact"}
@@ -127,16 +132,26 @@ def main():
         inf = cfg.get("inference", {})
         if cfg.get("phoneme_type") == "tiny_voca":
             text_ipa = ipa(espeak, cfg["espeak"]["voice"], text)
-            if "replace" in cfg.get("tiny_voca", {}):  # a fine-tune for another language (tiny-urdu-tts)
-                import build_tinyurdu
-                tok, st = build_tinyurdu.tokenize(text_ipa, cfg)
+            if "indic" in cfg.get("tiny_voca", {}):  # RL10x Indic (TinyIndic.ids)
+                import build_tinyindic
+                tok, nas = build_tinyindic.tokenize(text_ipa, cfg, build_tinyindic.fe(INDIC_REPO))
+                n = len(tok)
+                feed = {"tokens": np.array([tok], np.int64), "nasal": np.array([nas], np.int64),
+                        "langs": np.full((1, n), cfg["tiny_voca"]["indic"]["language"], np.int64),
+                        "voice": np.array([cfg["default_speaker_id"]], np.int64), "style": np.array([0], np.int64),
+                        "speed": np.array(1.0, np.float32), "pitch_shift": np.array(0.0, np.float32),
+                        "pitch_range": np.array(1.0, np.float32)}
+            elif "replace" in cfg.get("tiny_voca", {}):  # a model for another language (TinyVoca.ids with its block)
+                import build_tinyvc
+                tok, st = build_tinyvc.tokenize(text_ipa, cfg)
             else:
                 import build_tinyvoca
                 tok, st = build_tinyvoca.tokenize(text_ipa, cfg["phoneme_id_map"])
-            one = lambda v: np.array([v], np.float32)
-            feed = {"tokens": np.array([tok], np.int64), "stress": np.array([st], np.int64),
-                    "voice": np.array([cfg["default_speaker_id"]], np.int64), "speed": one(1.0),
-                    "pitch_shift": one(0.0), "pitch_range": one(1.0)}
+            if "indic" not in cfg.get("tiny_voca", {}):
+                one = lambda v: np.array([v], np.float32)
+                feed = {"tokens": np.array([tok], np.int64), "stress": np.array([st], np.int64),
+                        "voice": np.array([cfg["default_speaker_id"]], np.int64), "speed": one(1.0),
+                        "pitch_shift": one(0.0), "pitch_range": one(1.0)}
         else:
             x = ids(cfg, text if is_text else ipa(espeak, cfg["espeak"]["voice"], text), is_text)
             feed = {"input": np.array([x], np.int64), "input_lengths": np.array([len(x)], np.int64),

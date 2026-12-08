@@ -20,8 +20,8 @@ input, not approximations). A boolean "or" is done as numbers: ONNX Runtime
 
 Then the outputs are checked against the original with the same noise seed,
 and every operator, as written and after ONNX Runtime's optimizer, against the
-runtime's list at the exact kernel version opset 17 needs (run it with the
-app's ONNX Runtime version: 1.30).
+runtime's list at the model's opset, as ONNX Runtime's reduced-build list is
+keyed (run it with the app's ONNX Runtime version: 1.32).
 
   python build_tinyvoca.py <tiny-voca onnx> <out onnx> [<tiny-voca config.json>]
 """
@@ -32,7 +32,7 @@ import onnx
 from onnx import TensorProto, helper, numpy_helper
 
 COUNT = [0]
-VOWEL_LETTERS = "aeiouæɐɑɒɔəɚɛɜɪʊʌᵻ"
+VOWEL_LETTERS = "aeiouæɐɑɒɔəɚɛɜɨɪʊʌᵻ"
 # eSpeak symbols the voice lacks -> its nearest phoneme (as TinyVoca.FALLBACK)
 FALLBACK = {"r": "ɹ", "x": "k", "ç": "k", "ɬ": "l", "ʲ": "j", "ɑ": "ɑː", "e": "eɪ", "u": "uː"}
 
@@ -111,6 +111,9 @@ def rewrite(n):
         # expands ONNX's own definition, Or(Less, Equal), and has no Or either.
         f = [node(nodes, "Cast", [node(nodes, o, i[:2], base)], base, to=TensorProto.FLOAT) for o in ("Less", "Equal")]
         last = ("Less", [const(nodes, 0.5, np.float32), node(nodes, "Add", f, base)])
+    elif op == "GreaterOrEqual":
+        # Same kernel-version gap as LessOrEqual (tiny-voca-es, whose noise_above compares)
+        last = ("Not", [node(nodes, "Less", i[:2], base)])
     elif op == "Or":
         # As numbers: ONNX Runtime 1.30 folds Not(And(Not a, Not b)) back into Or
         f = [node(nodes, "Cast", [x], base, to=TensorProto.FLOAT) for x in i[:2]]
@@ -197,7 +200,7 @@ def seeded(path, tmp):
     return tmp
 
 
-def check(src, dst):
+def check(src, dst, vocab=76):
     import onnxruntime as ort
     a = ort.InferenceSession(seeded(src, dst + ".a.tmp"), providers=["CPUExecutionProvider"])
     b = ort.InferenceSession(seeded(dst, dst + ".b.tmp"), providers=["CPUExecutionProvider"])
@@ -206,7 +209,7 @@ def check(src, dst):
     for n in (3, 9, 40, 120, 300, 510):
         for voice in (0, 1):
             for speed in (0.7, 1.0, 2.0, 3.0):
-                feed = {"tokens": np.concatenate([[1], rng.integers(5, 76, n), [6, 2]]).astype(np.int64)[None],
+                feed = {"tokens": np.concatenate([[1], rng.integers(5, vocab, n), [6, 2]]).astype(np.int64)[None],
                         "voice": np.array([voice], np.int64), "speed": np.array([speed], np.float32),
                         "pitch_shift": np.array([0.0], np.float32), "pitch_range": np.array([1.0], np.float32)}
                 feed["stress"] = rng.integers(0, 3, feed["tokens"].shape).astype(np.int64)
@@ -258,7 +261,6 @@ OPS_CONFIG = "../espeak-ng/android/tools/ort-voices/voices_ops.config"
 def check_ops(path, ops_config=OPS_CONFIG):
     import os
     import onnxruntime as ort
-    from onnx import defs
     have = set()
     for line in open(ops_config, encoding="utf-8"):
         if line.strip() and not line.startswith("#"):
@@ -272,12 +274,15 @@ def check_ops(path, ops_config=OPS_CONFIG):
     ort.InferenceSession(path, o, providers=["CPUExecutionProvider"])
     for p in (path, opt):
         miss = set()
-        for n in onnx.load(p).graph.node:
+        m = onnx.load(p)
+        opset = {(o.domain or "ai.onnx"): o.version for o in m.opset_import}
+        for n in m.graph.node:
             dom = n.domain or "ai.onnx"
             if dom == "ai.onnx":
-                v = defs.get_schema(n.op_type, 17, "").since_version
-                if (dom, v, n.op_type) not in have:
-                    miss.add(f"{n.op_type}({v})")
+                # keyed by the model's opset, as ONNX Runtime's create_reduced_build_config.py
+                # writes the list (and the reduced build matches kernels covering it)
+                if (dom, opset[dom], n.op_type) not in have:
+                    miss.add(f"{n.op_type}(opset {opset[dom]})")
             elif dom == "com.microsoft.nchwc":
                 continue  # x86-only layouts: the phone's optimizer never makes them
             elif not any(h[0] == dom and h[2] == n.op_type for h in have):
