@@ -34,7 +34,11 @@ LOCAL = {"syspin-v2": BASE / "release_assets_syspin_v2", "rasa-v2": BASE / "rele
          "tinyvoca-v1": BASE / "release_assets_tinyvoca", "int8-v4": BASE / "release_assets_int8_v4",
          "tinyurdu-v1": BASE / "release_assets_tinyurdu", "tinyru-v1": BASE / "release_assets_tinyru",
          "tinyvc-v1": BASE / "release_assets_tinyvc",
-         "tinyindic-v1": BASE / "release_assets_tinyindic"}
+         "tinyvc-v2": BASE / "release_assets_tinyvc_v2",
+         "int8-v6": BASE / "release_assets_int8_v6",
+         "paradee-v1": BASE / "release_assets_paradee",
+         "tinyindic-v1": BASE / "release_assets_tinyindic",
+         "tinyvanya-v1": BASE / "release_assets_tinyvanya", "ckb-v1": BASE / "release_assets_ckb"}
 # RL10x/tiny-voca-indic-30m checkout (its front end, text_m22), for the Indic voices
 INDIC_REPO = os.environ.get("TINY_INDIC_REPO", "C:/tmp/rl10x-indic-87dac47")
 # Mirrors PiperVoiceConfig.HISSY and PiperAudio (TrebleCut, quiet start).
@@ -85,7 +89,8 @@ def ids(cfg, text, is_text):
     out = list(m["^"]) + (list(m["_"]) if not is_text else [])
     if is_text:
         chars = []
-        for ch in unicodedata.normalize("NFC", text).lower():
+        fold = str.maketrans(cfg.get("text_fold") or {})  # PiperPhonemes.textTokens
+        for ch in unicodedata.normalize("NFC", text).lower().translate(fold):
             chars += [ch] if ch in m else list(unicodedata.normalize("NFD", ch))
     else:
         chars = list(unicodedata.normalize("NFD", text))
@@ -113,7 +118,10 @@ def dehiss(y, sr):
 def main():
     app = Path(sys.argv[1]) / "android"
     only = set(sys.argv[2:])
-    espeak_build = next((Path(sys.argv[1]) / "android" / ".cxx").glob("*/*/espeak-data"))
+    espeak_build = max(
+        (p for p in (Path(sys.argv[1]) / "android" / ".cxx").glob("*/*/espeak-data") if (p / "src" / "Debug" / "espeak-ng.exe").is_file()),
+        key=lambda p: (p / "src" / "Debug" / "espeak-ng.exe").stat().st_mtime,
+    )
     espeak = (espeak_build / "src" / "Debug" / "espeak-ng.exe", espeak_build)
     catalog = json.loads((app / "assets" / "piper" / "extra_voices.json").read_text(encoding="utf-8"))
     OUT.mkdir(exist_ok=True)
@@ -141,6 +149,9 @@ def main():
                         "voice": np.array([cfg["default_speaker_id"]], np.int64), "style": np.array([0], np.int64),
                         "speed": np.array(1.0, np.float32), "pitch_shift": np.array(0.0, np.float32),
                         "pitch_range": np.array(1.0, np.float32)}
+            elif cfg.get("dataset") == "tiny_vanya":  # Tiny Vanya: eSpeak Russian as is (TinyVoca.ids)
+                import build_tinyvanya
+                tok, st = build_tinyvanya.tokenize(text_ipa, cfg)
             elif "replace" in cfg.get("tiny_voca", {}):  # a model for another language (TinyVoca.ids with its block)
                 import build_tinyvc
                 tok, st = build_tinyvc.tokenize(text_ipa, cfg)
@@ -152,6 +163,33 @@ def main():
                 feed = {"tokens": np.array([tok], np.int64), "stress": np.array([st], np.int64),
                         "voice": np.array([cfg["default_speaker_id"]], np.int64), "speed": one(1.0),
                         "pitch_shift": one(0.0), "pitch_range": one(1.0)}
+                if "pitch_offset" in [i.name for i in sess.get_inputs()]:  # Tiny Vanya
+                    feed["pitch_offset"] = np.full((1, len(tok)), cfg["tiny_voca"].get("pitch_offset", 0.0), np.float32)
+        elif cfg.get("phoneme_type") == "paradee":
+            text_ipa = ipa(espeak, cfg["espeak"]["voice"], text)
+            m = cfg["phoneme_id_map"]
+            comma = m.get(",")
+            tok, in_word = [0], False
+            for ch in text_ipa.strip():
+                if ch.isspace():
+                    if in_word and " " in m:
+                        tok.append(m[" "][0])
+                    in_word = False
+                    continue
+                if ch in "_^$":
+                    continue
+                idv = m.get(ch) or (comma if ch in "()" else None)
+                parts = [idv] if idv else [m[p] for p in unicodedata.normalize("NFD", ch) if p in m]
+                if not parts:
+                    continue
+                in_word = in_word or ch not in ",.?!;:—…\"“”"
+                tok += [p[0] for p in parts]
+            if len(tok) > 1 and " " in m and tok[-1] == m[" "][0]:
+                tok.pop()
+            tok.append(0)
+            feed = {"input_ids": np.array([tok], np.int64), "speed": np.array([1.0], np.float32)}
+            if "voice" in [i.name for i in sess.get_inputs()]:
+                feed["voice"] = np.array([cfg.get("default_speaker_id", 0)], np.int64)
         else:
             x = ids(cfg, text if is_text else ipa(espeak, cfg["espeak"]["voice"], text), is_text)
             feed = {"input": np.array([x], np.int64), "input_lengths": np.array([len(x)], np.int64),

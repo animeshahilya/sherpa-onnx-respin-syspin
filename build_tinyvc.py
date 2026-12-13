@@ -16,7 +16,7 @@ import sys
 import build_tinyvoca
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "release_assets_tinyvc")
-APP_VOWELS = "aeiouæɐɑɒɔəɚɛɜɨɪʊʌᵻøœy"  # TinyVoca.isVowel
+APP_VOWELS = "aeiouæɐɑɒɔəɚɛɜɨɪʊʌᵻøœyɵɯ"  # TinyVoca.isVowel
 
 # lang -> repo, commit, files, eSpeak voice, Piper language block, voices shipped {model voice: key name}
 # (oddadmix's voices are named by their style in his model card: assistant, story)
