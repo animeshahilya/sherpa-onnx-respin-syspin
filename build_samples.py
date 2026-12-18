@@ -38,7 +38,8 @@ LOCAL = {"syspin-v2": BASE / "release_assets_syspin_v2", "rasa-v2": BASE / "rele
          "int8-v6": BASE / "release_assets_int8_v6",
          "paradee-v1": BASE / "release_assets_paradee",
          "tinyindic-v1": BASE / "release_assets_tinyindic",
-         "tinyvanya-v1": BASE / "release_assets_tinyvanya", "ckb-v1": BASE / "release_assets_ckb"}
+         "tinyvanya-v1": BASE / "release_assets_tinyvanya", "ckb-v1": BASE / "release_assets_ckb",
+         "emma-v1": BASE / "release_assets_emma"}
 # RL10x/tiny-voca-indic-30m checkout (its front end, text_m22), for the Indic voices
 INDIC_REPO = os.environ.get("TINY_INDIC_REPO", "C:/tmp/rl10x-indic-87dac47")
 # Mirrors PiperVoiceConfig.HISSY and PiperAudio (TrebleCut, quiet start).
