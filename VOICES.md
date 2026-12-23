@@ -1,6 +1,6 @@
 # All voices
 
-224 offline voices in 68 languages, for the eSpeak NG Advanced Android app and NVDA add-on. Made by `builders/build_site.py`; do not edit.
+233 offline voices in 69 languages, for the eSpeak NG Advanced Android app and NVDA add-on. Made by `builders/build_site.py`; do not edit.
 
 ## Afrikaans
 
@@ -181,6 +181,8 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
+| Tiny ava mana, Iran | Piper | cyberali32112/tiny-ava v2 | CC BY 4.0 |
+| Tiny ava parisa, Iran | Piper | cyberali32112/tiny-ava v2 | CC BY 4.0 |
 | Ganji adabi, Iran | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
 | Ganji, Iran | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
 
@@ -274,12 +276,21 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
+| Woman, Italy | Piper | OfficinePixel/vocina (trained on synthetic speech) | Apache-2.0 |
+| Man, Italy | Piper | OfficinePixel/vocina (trained on synthetic speech) | Apache-2.0 |
 | Davide, Italy | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
 | Serena, Italy | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-4.0 |
 | Francesca, Italy | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
 | Giorgio, Italy | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
 | Alessandro, Italy | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
 | Paola, Italy | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
+
+## Japanese (日本語)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Woman, Japan | tiny-voca | gachimoto/tiny-voca-ja (trained on synthetic speech) | Apache-2.0 |
+| Man, Japan | tiny-voca | gachimoto/tiny-voca-ja (trained on synthetic speech) | Apache-2.0 |
 
 ## Kannada (ಕನ್ನಡ)
 
@@ -557,6 +568,9 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
+| Man, Vietnam | tiny-voca | datmt24/pocket-voices v0.2.4 (trained on synthetic speech) | Apache-2.0 |
+| Woman, Vietnam | tiny-voca | datmt24/pocket-voices v0.2.4 (trained on synthetic speech) | Apache-2.0 |
+| Quynh anh, Vietnam | tiny-voca | datmt24/pocket-voices v0.2.1 (trained on synthetic speech) | Apache-2.0 |
 | Vais1000, Vietnam | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-4.0 |
 
 ## Welsh (Cymraeg)

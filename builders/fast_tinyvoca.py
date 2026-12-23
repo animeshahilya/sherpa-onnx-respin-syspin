@@ -401,7 +401,7 @@ def prune(g):
 def fast(src, dst):
     m = onnx.load(src)
     g = Graph(m)
-    rows = next(numpy_helper.to_array(t).shape[0] for t in m.graph.initializer if t.name.endswith(("tokens.weight", "tokens.weight_q")))
+    rows = next(numpy_helper.to_array(t).shape[0] for t in m.graph.initializer if t.name.endswith(("tokens.weight", "tokens.weight_q", "phoneme_emb.weight", "phoneme_emb.weight_q")))
     for t in m.graph.initializer:  # build_tinyvoca.py's shape kept Gelu apart; the runtime has BiasGelu now
         if t.name.endswith(".expand.bias") and list(t.dims[:2]) == [1, 1]:
             t.dims[:] = [t.dims[2]]

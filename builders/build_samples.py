@@ -10,6 +10,7 @@ voices the app gives it. One <key>.mp3 per catalog key.
 
   python build_samples.py <espeak-ng checkout> [key ...]
 """
+import ctypes
 import hashlib
 import json
 import os
@@ -36,16 +37,22 @@ LOCAL = {"syspin-v2": BASE / "work/syspin-v2", "rasa-v2": BASE / "work/rasa-v2",
          "tinyvc-v1": BASE / "work/tinyvc-v1",
          "tinyvc-v2": BASE / "work/tinyvc-v2",
          "int8-v6": BASE / "work/int8-v6",
-         "int8-v7": BASE / "work/int8-v7",
+         "int8-v7": BASE / "work/int8-v7", "int8-v8": BASE / "work/int8-v8",
          "paradee-v1": BASE / "work/paradee-v1",
          "tinyindic-v1": BASE / "work/tinyindic-v1",
          "tinyvanya-v1": BASE / "work/tinyvanya-v1", "ckb-v1": BASE / "work/ckb-v1",
-         "emma-v1": BASE / "work/emma-v1", "fast-v1": BASE / "work/fast-v1"}
+         "emma-v1": BASE / "work/emma-v1", "fast-v1": BASE / "work/fast-v1",
+         "community-v1": BASE / "work/community-v1"}
 # RL10x/tiny-voca-indic-30m checkout (its front end, text_m22), for the Indic voices
 INDIC_REPO = os.environ.get("TINY_INDIC_REPO", "C:/tmp/rl10x-indic-87dac47")
 # Mirrors PiperVoiceConfig.HISSY and PiperAudio (TrebleCut, quiet start).
 HISSY = {"gu_IN-hetal-medium", "gu_IN-hetal-compact", "en_IN-priya-medium", "en_IN-priya-compact",
          "en_US-ljspeech-high", "en_US-ljspeech-compact"}
+
+# PiperVoiceConfig.DEFAULT_SPEAKER: the best speaker, where the voice's own settings do not say
+SPEAKER = {"af_ZA-google-medium": 7, "ku_TR-berfin_renas-medium": 1, "si_LK-google-medium": 1}
+# With the vowel marks the app adds (Tashkeel)
+TEXT = {"ar_JO-clartts-medium": "هٰذِهِ عَيِّنَةٌ مِنَ النَّصِّ الَّذِي تَمَّ نُطْقُهُ فِي الْعَرَبِيَّةِ"}
 
 
 def sample_text(app, family, native):
@@ -84,6 +91,16 @@ def ipa(espeak, voice, text):
     r = subprocess.run([str(exe), f"--path={data}", "-q", "--ipa", "-v", voice, "-f", str(tmp)],
                        capture_output=True)
     return " ".join(r.stdout.decode("utf-8").split())
+
+
+def japanese(app, dictionary, text):
+    """Phonemes from the voice's dictionary, by the add-on's engine (nvda-addon/buildEngine.py builds it)."""
+    d = app.parent / "nvda-addon/addon/synthDrivers"
+    dll = ctypes.cdll.LoadLibrary(str(d / "espeakAdvanced/x64/espeak-ng.dll"))
+    dll.espeak_Initialize(2, 0, os.fsencode(d), 0x8000)  # Latin words go through eSpeak
+    dll.nv_phonemize.restype = ctypes.c_char_p
+    records = dll.nv_phonemize(os.fsencode(dictionary), text.encode("utf-8"), 0).decode("utf-8")
+    return " ".join(r.split("\x1f")[3] for r in records.split("\x1e") if r)
 
 
 def ids(cfg, text, is_text):
@@ -136,12 +153,17 @@ def main():
         model = local_or_fetch(v["base_url"], model_rel, v["files"][model_rel])
         cfg = json.loads(local_or_fetch(v["base_url"], cfg_rel, v["files"][cfg_rel]).read_text(encoding="utf-8"))
         lang = v["language"]
-        text = sample_text(app, lang["family"], lang.get("name_native"))
+        text = TEXT.get(key) or sample_text(app, lang["family"], lang.get("name_native"))
         is_text = cfg.get("phoneme_type") == "text"
         sess = ort.InferenceSession(str(model), providers=["CPUExecutionProvider"])
         inf = cfg.get("inference", {})
         if cfg.get("phoneme_type") == "tiny_voca":
-            text_ipa = ipa(espeak, cfg["espeak"]["voice"], text)
+            files = cfg["tiny_voca"].get("files", {})
+            if "japanese.dic" in files:
+                f = files["japanese.dic"]
+                text_ipa = japanese(app, local_or_fetch(v["base_url"], f["path"], f), text)
+            else:
+                text_ipa = ipa(espeak, cfg["espeak"]["voice"], text)
             if "indic" in cfg.get("tiny_voca", {}):  # RL10x Indic (TinyIndic.ids)
                 import build_tinyindic
                 tok, nas = build_tinyindic.tokenize(text_ipa, cfg, build_tinyindic.fe(INDIC_REPO))
@@ -154,6 +176,9 @@ def main():
             elif cfg.get("dataset") == "tiny_vanya":  # Tiny Vanya: eSpeak Russian as is (TinyVoca.ids)
                 import build_tinyvanya
                 tok, st = build_tinyvanya.tokenize(text_ipa, cfg)
+            elif "tones" in cfg.get("tiny_voca", {}):  # Vietnamese (TinyTonal.ids)
+                import build_community
+                tok, st = build_community.tokenize(text_ipa, cfg)
             elif "replace" in cfg.get("tiny_voca", {}):  # a model for another language (TinyVoca.ids with its block)
                 import build_tinyvc
                 tok, st = build_tinyvc.tokenize(text_ipa, cfg)
@@ -198,7 +223,7 @@ def main():
                     "scales": np.array([inf.get("noise_scale", 0.667), inf.get("length_scale", 1.0),
                                         inf.get("noise_w", 0.8)], np.float32)}
             if "sid" in [i.name for i in sess.get_inputs()]:
-                feed["sid"] = np.array([cfg.get("default_speaker_id", 0)], np.int64)
+                feed["sid"] = np.array([SPEAKER.get(key, cfg.get("default_speaker_id", 0))], np.int64)
         y = sess.run(None, feed)[0].squeeze().astype(np.float64)
         sr = cfg["audio"]["sample_rate"]
         if key in HISSY:

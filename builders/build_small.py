@@ -17,6 +17,10 @@ log-mel distance to the original: Priyamvada 1.03 dB, Amy 1.0, Thorsten high
 INT4 (block-wise, opset 21) was 4.3 dB for barely any size gain: rejected.
 
   python build_small.py IN.onnx OUT.onnx      one model
+  python build_small.py --half-text IN.onnx OUT.onnx
+      the text side (encoder, durations, speakers) in fp16 instead of INT8, for
+      voices whose timing INT8 shifts: Google Tamil, Gujarati, Afrikaans
+      1.23-1.34 dB -> about 0.6, 20 -> 28 MB
   python build_small.py --all ESPEAK_NG/android/assets/piper
       writes work/compact-v2/: <lang>-<name>-compact.onnx for each
       kept rhasspy or community voice (original from Hugging Face, cached in
@@ -213,7 +217,10 @@ def _name_decoder(model):
     return True
 
 
-def quantize(src, dst, half_decoder=False, matmul=False):
+TEXT_SIDE = ("enc_p.", "dp.", "emb_g.")
+
+
+def quantize(src, dst, half_decoder=False, matmul=False, half_text=False):
     model = onnx.load(str(src))
     _name_decoder(model)
     if half_decoder:
@@ -224,6 +231,11 @@ def quantize(src, dst, half_decoder=False, matmul=False):
     for t in model.graph.initializer:
         a = numpy_helper.to_array(t)
         axis = targets.get(t.name)
+        if half_text and t.name.startswith(TEXT_SIDE) and a.dtype == np.float32 and a.size >= MIN_SIZE:
+            inits.append(numpy_helper.from_array(a.astype(np.float16), t.name + "_h"))
+            widen[t.name] = helper.make_node("Cast", [t.name + "_h"], [t.name], to=TensorProto.FLOAT,
+                                             name=t.name + "_widen")
+            continue
         if axis is None or a.dtype not in (np.float32, np.float16) or a.size < MIN_SIZE:
             inits.append(t)
             continue
@@ -338,4 +350,6 @@ if __name__ == "__main__":
     if sys.argv[1] == "--all":
         build_all(sys.argv[2])
     else:
-        quantize(sys.argv[1], sys.argv[2])
+        half_text = "--half-text" in sys.argv
+        src, dst = [a for a in sys.argv[1:] if a != "--half-text"]
+        quantize(src, dst, half_text=half_text)
