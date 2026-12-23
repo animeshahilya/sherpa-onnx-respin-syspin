@@ -7,7 +7,7 @@ Reads emma-en-20000-onnx.zip and emma-ru-onnx.zip from VOICES_ZIP_DIR (defaults 
 rewrites ONNX ops missing from Android's slim ONNX Runtime (ScatterElements, Abs, Flatten, IsNaN, Mod,
 Or, Xor, LessOrEqual, and [1, 1, C] Gelu biases), verifies seeded bit-identical outputs against the
 original graphs, INT8-quantizes the weights (build_small.quantize), checks every op against
-voices_ops.config, and writes release_assets_emma/.
+voices_ops.config, and writes work/emma-v1/.
 """
 import hashlib
 import json
@@ -26,8 +26,8 @@ import build_tinyru
 import build_tinyvoca
 from build_tinyvoca import const, node
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "release_assets_emma")
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(HERE, "work/emma-v1")
 OPS_CONFIG = os.path.join(HERE, "..", "espeak-ng", "android", "tools", "ort-voices", "voices_ops.config")
 RELEASE = "emma-v1"
 DEFAULT_ZIPS = os.path.join(os.path.expanduser("~"), "Downloads", "voices")
@@ -199,7 +199,7 @@ def build_one(zip_path, model_name, configs_spec):
                 "num_speakers": 1,
                 "base_url": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/",
                 "source": source,
-                "license": "See model source",
+                "license": "Free to share, by permission of the author (anonymous)",
                 "files": {
                     f"{RELEASE}/{model_name}": {
                         "size_bytes": os.path.getsize(out_onnx),

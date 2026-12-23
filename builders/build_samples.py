@@ -25,21 +25,22 @@ import onnxruntime as ort
 import scipy.signal as sg
 import soundfile as sf
 
-BASE = Path(__file__).parent
-OUT = BASE / "release_assets_samples"
-CACHE = BASE / "sample_models"
-LOCAL = {"syspin-v2": BASE / "release_assets_syspin_v2", "rasa-v2": BASE / "release_assets_rasa_v2",
-         "piper-v2": BASE / "release_assets_piper", "compact-v1": BASE / "release_assets_compact",
-         "int8-v1": BASE / "release_assets_int8", "int8-v3": BASE / "release_assets_int8_v3",
-         "tinyvoca-v1": BASE / "release_assets_tinyvoca", "int8-v4": BASE / "release_assets_int8_v4",
-         "tinyurdu-v1": BASE / "release_assets_tinyurdu", "tinyru-v1": BASE / "release_assets_tinyru",
-         "tinyvc-v1": BASE / "release_assets_tinyvc",
-         "tinyvc-v2": BASE / "release_assets_tinyvc_v2",
-         "int8-v6": BASE / "release_assets_int8_v6",
-         "paradee-v1": BASE / "release_assets_paradee",
-         "tinyindic-v1": BASE / "release_assets_tinyindic",
-         "tinyvanya-v1": BASE / "release_assets_tinyvanya", "ckb-v1": BASE / "release_assets_ckb",
-         "emma-v1": BASE / "release_assets_emma"}
+BASE = Path(__file__).resolve().parent.parent
+OUT = BASE / "work/samples-v1"
+CACHE = BASE / "work/sample-models"
+LOCAL = {"syspin-v2": BASE / "work/syspin-v2", "rasa-v2": BASE / "work/rasa-v2",
+         "piper-v2": BASE / "work/piper-v2", "compact-v1": BASE / "work/compact",
+         "int8-v1": BASE / "work/int8-v1", "int8-v3": BASE / "work/int8-v3",
+         "tinyvoca-v1": BASE / "work/tinyvoca-v1", "int8-v4": BASE / "work/int8-v4",
+         "tinyurdu-v1": BASE / "work/tinyurdu-v1", "tinyru-v1": BASE / "work/tinyru-v1",
+         "tinyvc-v1": BASE / "work/tinyvc-v1",
+         "tinyvc-v2": BASE / "work/tinyvc-v2",
+         "int8-v6": BASE / "work/int8-v6",
+         "int8-v7": BASE / "work/int8-v7",
+         "paradee-v1": BASE / "work/paradee-v1",
+         "tinyindic-v1": BASE / "work/tinyindic-v1",
+         "tinyvanya-v1": BASE / "work/tinyvanya-v1", "ckb-v1": BASE / "work/ckb-v1",
+         "emma-v1": BASE / "work/emma-v1", "fast-v1": BASE / "work/fast-v1"}
 # RL10x/tiny-voca-indic-30m checkout (its front end, text_m22), for the Indic voices
 INDIC_REPO = os.environ.get("TINY_INDIC_REPO", "C:/tmp/rl10x-indic-87dac47")
 # Mirrors PiperVoiceConfig.HISSY and PiperAudio (TrebleCut, quiet start).

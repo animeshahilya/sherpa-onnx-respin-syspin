@@ -3,7 +3,7 @@
 
   python build_tinyurdu.py MODEL_DIR    (model.onnx + config.json from Hugging Face)
 
-Writes release_assets_tinyurdu/: tiny-urdu-tts.onnx (build_tinyvoca's exact operator
+Writes work/tinyurdu-v1/: tiny-urdu-tts.onnx (build_tinyvoca's exact operator
 rewrites, run with ONNX Runtime 1.30) and ur_PK-tiny_urdu-medium.onnx.json. The model
 was trained on its own Roman Urdu front end, which writes short a as "a", r as "r", v/w
 as "ʋ" and never marks stress; the config's "tiny_voca" block tells the app's TinyVoca
@@ -17,7 +17,7 @@ import sys
 
 import build_tinyvoca
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "release_assets_tinyurdu")
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "work/tinyurdu-v1")
 KEY = "ur_PK-tiny_urdu-medium"
 REPLACE = {"ʌ": "a", "ə": "a", "ɐ": "a", "ɑ": "a", "ɾ": "r", "ɹ": "r", "w": "ʋ", "v": "ʋ",
            "ɪ̃": "ĩ", "ʊ̃": "ũ",

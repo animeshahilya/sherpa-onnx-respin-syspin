@@ -18,9 +18,9 @@ INT4 (block-wise, opset 21) was 4.3 dB for barely any size gain: rejected.
 
   python build_small.py IN.onnx OUT.onnx      one model
   python build_small.py --all ESPEAK_NG/android/assets/piper
-      writes release_assets_compact_v2/: <lang>-<name>-compact.onnx for each
+      writes work/compact-v2/: <lang>-<name>-compact.onnx for each
       kept rhasspy or community voice (original from Hugging Face, cached in
-      piper_src/), and the existing SYSPIN, Rasa and Piper-high Compact files
+      work/originals/piper/), and the existing SYSPIN, Rasa and Piper-high Compact files
       shrunk.
 """
 
@@ -33,9 +33,9 @@ import numpy as np
 import onnx
 from onnx import helper, numpy_helper, TensorProto
 
-BASE = Path(__file__).parent
-OUT = BASE / "release_assets_int8"
-PIPER_SRC = BASE / "piper_src"
+BASE = Path(__file__).resolve().parent.parent
+OUT = BASE / "work/int8-v1"
+PIPER_SRC = BASE / "work/originals/piper"
 RHASSPY = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
 MIN_SIZE = 1024  # scalars and shape constants stay as they are
 
@@ -276,7 +276,7 @@ def compact_name(key):
 def piper_sources(app_assets):
     """The kept voices that are not SYSPIN/Rasa: key -> (model URL, config
     URL), from rhasspy or the app's community extras on Hugging Face (None
-    once cached in piper_src/: the app's list then points at our release)."""
+    once cached in work/originals/piper/: the app's list then points at our release)."""
     kept = {k for keys in json.loads((app_assets / "kept_voices.json").read_text(encoding="utf-8")).values()
             for k in keys}
     extras = json.loads((app_assets / "extra_voices.json").read_text(encoding="utf-8"))
@@ -300,11 +300,11 @@ def piper_sources(app_assets):
 
 def has_fast_compact(key):
     """Piper "high" voices with an INT8-decoder Compact (build_compact.py)."""
-    return (BASE / "release_assets_compact" / f"{compact_name(key)}.onnx").is_file() and key.endswith("-high")
+    return (BASE / "work/compact" / f"{compact_name(key)}.onnx").is_file() and key.endswith("-high")
 
 
 def build_all(app_assets):
-    """release_assets_int8/ (release int8-v1): every kept voice's model with
+    """work/int8-v1/ (release int8-v1): every kept voice's model with
     INT8 weights under its own file name - Piper and community voices as
     <key>.onnx (+ their config, unchanged), SYSPIN/Rasa Standard as their
     release names - and the INT8-decoder Compact files shrunk the same way."""
@@ -322,9 +322,9 @@ def build_all(app_assets):
         # (INT8 decoder) is the faster choice.
         jobs.append((src, OUT / src.name, has_fast_compact(key)))
         if has_fast_compact(key):
-            c = BASE / "release_assets_compact" / f"{compact_name(key)}.onnx"
+            c = BASE / "work/compact" / f"{compact_name(key)}.onnx"
             jobs.append((c, OUT / c.name, False))
-    for d in ("release_assets_syspin_v2", "release_assets_rasa_v2"):
+    for d in ("work/syspin-v2", "work/rasa-v2"):
         for src in sorted((BASE / d).glob("*.onnx")):
             jobs.append((src, OUT / src.name, not src.name.endswith("-compact.onnx")))
     for i, (src, dst, half) in enumerate(jobs, 1):

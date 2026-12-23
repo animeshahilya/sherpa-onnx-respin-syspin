@@ -5,7 +5,7 @@
 
 Each model was graded through the app's own path (scratch/voice-eval grade_tvc.py: this
 fork's eSpeak IPA, the replace map below, ˈ/ˌ moved to the next vowel) and beat the
-language's current voices. Writes release_assets_tinyvc/: one shared model per language
+language's current voices. Writes work/tinyvc-v1/: one shared model per language
 (build_tinyvoca's exact operator rewrites) and one config per shipped voice. `tokenize`
 mirrors TinyVoca.ids for those configs.
 """
@@ -15,7 +15,7 @@ import sys
 
 import build_tinyvoca
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "release_assets_tinyvc")
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "work/tinyvc-v1")
 APP_VOWELS = "aeiouæɐɑɒɔəɚɛɜɨɪʊʌᵻøœyɵɯ"  # TinyVoca.isVowel
 
 # lang -> repo, commit, files, eSpeak voice, Piper language block, voices shipped {model voice: key name}

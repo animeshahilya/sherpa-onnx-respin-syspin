@@ -114,7 +114,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Build ~60MB FP16-weight SYSPIN voices")
     ap.add_argument("--model", default="all", help="'all' or a single model id")
     ap.add_argument("--base-dir", type=Path, default=Path("."))
-    ap.add_argument("--assets-dir", type=Path, default=Path("release_assets_fp16"))
+    ap.add_argument("--assets-dir", type=Path, default=Path("work/syspin-fp16"))
     ap.add_argument("--verify", action="store_true")
     ap.add_argument("--skip-existing", action="store_true", default=True)
     ap.add_argument("--force", action="store_true", help="Force rebuild even if target already exists")

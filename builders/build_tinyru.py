@@ -3,7 +3,7 @@
 
   python build_tinyru.py MODEL_DIR    (onnx/model.onnx + onnx/model.json from Hugging Face)
 
-Writes release_assets_tinyru/: tiny-voca-ru.onnx (build_tinyvoca's exact operator
+Writes work/tinyru-v1/: tiny-voca-ru.onnx (build_tinyvoca's exact operator
 rewrites) and one config per voice (F, M). The model learned its own rule-based Russian
 IPA (61 symbols: hard/soft pairs, ʂ ʐ ɕ tɕ ts, vowels a o e i u ɨ ɐ ə, stress 1 on the
 stressed vowel, never 2). The config's "tiny_voca" block respells eSpeak's Russian IPA
@@ -16,7 +16,7 @@ import sys
 
 import build_tinyvoca
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "release_assets_tinyru")
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "work/tinyru-v1")
 VOICES = {"F": "ru_RU-tiny_voca_f-medium", "M": "ru_RU-tiny_voca_m-medium"}
 REPLACE = {"tʃʲ": "tɕ", "tʃ": "tɕ", "ʃʲ": "ɕ", "ʃ": "ʂ", "ʒʲ": "zʲ", "ʒ": "ʐ", "ʑ": "zʲ",
            "ɭ": "l", "ɹ": "r", "ɑ": "a", "y": "ɨ", "ɵ": "o", "ɔ": "o", "ɛ": "e",

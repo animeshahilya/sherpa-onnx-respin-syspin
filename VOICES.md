@@ -1,0 +1,567 @@
+# All voices
+
+224 offline voices in 68 languages, for the eSpeak NG Advanced Android app and NVDA add-on. Made by `builders/build_site.py`; do not edit.
+
+## Afrikaans
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Google, South Africa | Piper | OpenSLR 32 (Google) | CC-BY-SA-4.0 |
+
+## Albanian (shqip)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Edon, Albania | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+
+## Arabic (العربية)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Assistant, woman, Jordan | tiny-voca | oddadmix/tiny-voca-arabic-v2.1 (trained on synthetic speech) | Apache-2.0 |
+| Story, man, Jordan | tiny-voca | oddadmix/tiny-voca-arabic-v2.1 (trained on synthetic speech) | Apache-2.0 |
+| Story, woman, Jordan | tiny-voca | oddadmix/tiny-voca-arabic-v2.1 (trained on synthetic speech) | Apache-2.0 |
+| Clartts, Jordan | Piper | ClarTTS | CC-BY-4.0 |
+| Kareem, Jordan | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
+| Emirati female, United Arab Emirates | Piper | vadimbelsky (INT8: animeshahilya) | MIT |
+
+## Armenian (հայերեն)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Gor, Armenia | Piper | rhasspy/piper-voices (INT8: animeshahilya) | GPL-2.0 |
+
+## Assamese (অসমীয়া)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Rituraj, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+| Bornali, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+
+## Basque (Euskara)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Maider, Spain | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-4.0 |
+| Antton, Spain | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-4.0 |
+
+## Bengali (বাংলা)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Indic, India | tiny-voca | RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa) | CC-BY-4.0 |
+| Anirban, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+| Tithi, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+
+## Bhojpuri (भोजपुरी)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Kajal, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
+| Ranjit, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
+
+## Bodo (बड़ो)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Mainao, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+| Sansuma, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+
+## Bulgarian (български)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Dimitar, Bulgaria | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+
+## Catalan (Català)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Upc ona, Spain | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-SA-3.0-ES |
+| Ona, Spain | Piper | Rviure/ca_ES-ona-high, UPC-FestCat via Col·lectivaT (INT8: animeshahilya) | CC-BY-SA-3.0 |
+
+## Central Kurdish (کوردیی ناوەندی)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Vekol, Iraq | Vekol | RevgeAI/vekol-tts-ckb-edge (Vekol, by Revge) | CC BY-NC 4.0 |
+
+## Chhattisgarhi (छत्तीसगढ़ी)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Bhupesh, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
+| Mamta, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
+
+## Chinese (简体中文)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Huayan, China | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
+
+## Czech (Čeština)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Kasandra, Czech Republic | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-4.0 |
+| Jirka, Czech Republic | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+
+## Danish (Dansk)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Talesyntese, Denmark | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+
+## Dogri (डोगरी)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Sheetal, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+| Vijay, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+
+## Dutch (Nederlands)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Nathalie, Belgium | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+| Pim, Netherlands | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+
+## English
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Assistant, man, United States | tiny-voca | oddadmix/tiny-voca-english (trained on synthetic speech) | Apache-2.0 |
+| Story, woman, United States | tiny-voca | oddadmix/tiny-voca-english (trained on synthetic speech) | Apache-2.0 |
+| Vincent, United States | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Alba, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (Alba MacKenna) |
+| Max, United States | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Grace, United States | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Martha, United States | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Danny, United States | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Otis, United States | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Stuart bell, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC0 (Voice-Zero, LibriVox) |
+| Eponine, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
+| Serena, United States | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Jane, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
+| Caro davy, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC0 (Voice-Zero, LibriVox) |
+| Eleanor, United States | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Javert, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC0 (Unmute voice donations) |
+| Edith, United States | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Iris, United States | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Azelma, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
+| Emma, woman 2, United States | tiny-voca | emma-en-20000 (tiny-voca architecture) | Free to share, by permission of the author (anonymous) |
+| Emma, man 2, United States | tiny-voca | emma-en-20000 (tiny-voca architecture) | Free to share, by permission of the author (anonymous) |
+| Hfc female, United States | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
+| Amy, United States | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
+| Rahul, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
+| Anna, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
+| Bill boerst, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC0 (Voice-Zero, LibriVox) |
+| Charles, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
+| Cosette, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY-NC 4.0 (Expresso) |
+| Eve, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
+| Fantine, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
+| George, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
+| Jean, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY-NC 4.0 (EARS) |
+| Marius, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC0 (Unmute voice donations) |
+| Mary, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
+| Michael, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
+| Paul, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
+| Peter yearsley, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC0 (Voice-Zero, LibriVox) |
+| Vera, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
+| Woman 2, United States | tiny-voca | n4ze3m/tiny-voca (trained on Qwen3-TTS speech) | Apache-2.0 |
+| Man 2, United States | tiny-voca | n4ze3m/tiny-voca (trained on Qwen3-TTS speech) | Apache-2.0 |
+
+## Estonian (eesti)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| News, Estonia | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY |
+
+## Farsi (فارسی)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Ganji adabi, Iran | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+| Ganji, Iran | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+
+## Finnish (Suomi)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Harri, Finland | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+
+## French (Français)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Light, woman, France | tiny-voca | ymelka/tiny-voca-french v2 (trained on synthetic speech) | Apache-2.0 |
+| Light, man, France | tiny-voca | ymelka/tiny-voca-french v2 (trained on synthetic speech) | Apache-2.0 |
+| Woman, France | tiny-voca | DanielSuncost/tiny-voca-fr (trained on Qwen3-TTS speech) | Apache-2.0 |
+| Man, France | tiny-voca | DanielSuncost/tiny-voca-fr (trained on Qwen3-TTS speech) | Apache-2.0 |
+| Tom, France | Piper | rhasspy/piper-voices (INT8: animeshahilya) | AGPL-3.0 |
+| Siwis, France | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-4.0 |
+
+## Georgian (ქართული ენა)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Natia, Georgia | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
+
+## German (Deutsch)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Lukas, Germany | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Mia, Germany | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Paul, Germany | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Anna, Germany | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Thorsten, Germany | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+| Thorsten scratch, Germany | Piper | Thorsten-Voice/Piper-Scratch (INT8: animeshahilya) | CC0 |
+| Thorsten emotional, Germany | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+
+## Greek (Ελληνικά)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Man, Greece | tiny-voca | ComputationalLinguisticsPlatform/tiny-voca-gr (trained on the STOMA recordings) | CC BY 4.0 |
+| Woman, Greece | tiny-voca | ComputationalLinguisticsPlatform/tiny-voca-gr (trained on the STOMA recordings) | CC BY 4.0 |
+| Joy, Greece | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-NC-4.0 |
+| Rapunzelina, Greece | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+
+## Gujarati (ગુજરાતી)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Indic, India | tiny-voca | RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa) | CC-BY-4.0 |
+| Nita, India | Piper | IhorShevchuk/piper-voice-gu-nita (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
+| Google, India | Piper | OpenSLR 78 (Google) | CC-BY-SA-4.0 |
+| Jay, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
+| Hetal, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
+
+## Hindi (हिन्दी)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Ananya, India | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Indic, India | tiny-voca | RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa) | CC-BY-4.0 |
+| Rohan, India | Piper | rhasspy/piper-voices (INT8: animeshahilya) | IIT Madras Indic TTS licence |
+| Priyamvada, India | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
+| Arjun, India | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Priya, India | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Vikram, India | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+
+## Hungarian (Magyar)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Imre, Hungary | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+| Anna, Hungary | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+
+## Icelandic (íslenska)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Salka, Iceland | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
+| Ugla, Iceland | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
+
+## Indonesian (Bahasa Indonesia)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| News tts, Indonesia | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
+
+## Italian (Italiano)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Davide, Italy | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Serena, Italy | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-4.0 |
+| Francesca, Italy | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Giorgio, Italy | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Alessandro, Italy | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Paola, Italy | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
+
+## Kannada (ಕನ್ನಡ)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Indic, India | tiny-voca | RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa) | CC-BY-4.0 |
+| Chetan, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+| Spoorthi, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+| Ananya, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
+| Vikram, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
+
+## Kazakh (қазақша)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Issai, Kazakhstan | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-4.0 |
+
+## Korean (한국어)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Kss, South Korea | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
+
+## Kurdish (Kurmancî)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Kurmanci, Türkiye | Piper | atenax | MIT |
+
+## Kurmanji Kurdish (Kurmancî)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Berfin renas, Turkey | Piper | rojanu | CC-BY-NC-4.0 |
+
+## Latvian (Latviešu)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Aivars, Latvia | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+| Rudolfs, Latvia | Piper | RaivisDejus (INT8: animeshahilya) | CC0 1.0 |
+
+## Luxembourgish (Lëtzebuergesch)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Marylux, Luxembourg | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
+
+## Magahi (मगही)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Poonam, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
+| Rakesh, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
+
+## Maithili (मैथिली)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Janaki, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
+| Mithilesh, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
+| Shravan, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+
+## Malayalam (മലയാളം)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Indic, India | tiny-voca | RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa) | CC-BY-4.0 |
+| Arjun, India | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
+| Meera, India | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
+
+## Marathi (मराठी)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Indic, India | tiny-voca | RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa) | CC-BY-4.0 |
+| Mrunal, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+| Tejas, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+
+## Nepali (नेपाली)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Prerana, Nepal | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+| Chitwan, Nepal | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+
+## Norwegian (Norsk)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Talesyntese, Norway | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+
+## Odia (ଓଡ଼ିଆ)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Ananya, India | Piper | IhorShevchuk/piper-voice-or-ananya (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
+
+## Polish (Polski)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Mc speech, Poland | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+| Gosia, Poland | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+
+## Portuguese (Português)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Juliana, Brazil | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Woman, Brazil | tiny-voca | Haple/tiny-voca-ptbr-kokoro (trained on Kokoro speech) | Apache-2.0 |
+| Larissa, Brazil | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Alex, Brazil | Paradee | eraldohug/Paradee-8M-PtBr | Apache-2.0 |
+| Caio, Brazil | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Dora, Brazil | Paradee | eraldohug/Paradee-8M-PtBr | Apache-2.0 |
+| Gustavo, Brazil | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Man, Brazil | tiny-voca | Haple/tiny-voca-ptbr-kokoro (trained on Kokoro speech) | Apache-2.0 |
+| Man 2, Portugal | tiny-voca | joserui/tiny-voca-pt-pt (v2.1.1) | Apache-2.0 |
+| Woman 7, Portugal | tiny-voca | joserui/tiny-voca-pt-pt (v2.1.1) | Apache-2.0 |
+| Faber, Brazil | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+| Cadu, Brazil | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+
+## Punjabi (ਪੰਜਾਬੀ)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Indic, India | tiny-voca | RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa) | CC-BY-4.0 |
+| Simran, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+| Harpreet, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+
+## Romanian (Română)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Mihai, Romania | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+
+## Russian (Русский)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Tiny vanya, woman, Russia | tiny-voca | region23/tiny-vanya (trained on Qwen3-TTS speech) | OpenRAIL (Dialogs; use restrictions apply), code Apache-2.0 |
+| Natasha, Russia | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC BY 4.0 |
+| Irina, Russia | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
+| Ruslan, Russia | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
+| Woman, Russia | tiny-voca | egnch/tiny-voca-ru (trained on Qwen3-TTS speech) | Apache-2.0 (training data egnch/tiny-voca-ru-dataset: CC BY 4.0) |
+| Man, Russia | tiny-voca | egnch/tiny-voca-ru (trained on Qwen3-TTS speech) | Apache-2.0 (training data egnch/tiny-voca-ru-dataset: CC BY 4.0) |
+| Emma, Russia | tiny-voca | emma-ru (tiny-voca architecture) | Free to share, by permission of the author (anonymous) |
+| Tiny vanya, man, Russia | tiny-voca | region23/tiny-vanya (trained on Qwen3-TTS speech) | OpenRAIL (Dialogs; use restrictions apply), code Apache-2.0 |
+
+## Sanskrit (संस्कृतम्)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Vedant, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+
+## Serbian (srpski)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Serbski institut, Serbia | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
+
+## Sinhala (සිංහල)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Google, Sri Lanka | Piper | OpenSLR 30 (Google) | CC-BY-SA-4.0 |
+| Dilu, Sri Lanka | Piper | chaturadilan (INT8: animeshahilya) | MIT |
+| Sinhala, Sri Lanka | Piper | chan4lk (INT8: animeshahilya) | MIT |
+
+## Slovak (Slovenčina)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Lili, Slovakia | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+
+## Slovenian (Slovenščina)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Artur, Slovenia | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-4.0 |
+
+## Spanish (Español)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Woman, Spain | tiny-voca | marcosmaceo/tiny-voca-es (trained on Qwen3-TTS speech) | Apache-2.0 |
+| Man, Spain | tiny-voca | marcosmaceo/tiny-voca-es (trained on Qwen3-TTS speech) | Apache-2.0 |
+| Claude, Mexico | Piper | rhasspy/piper-voices (INT8: animeshahilya) | Apache-2.0 |
+| Sharvard, Spain | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-3.0 |
+
+## Swahili (Kiswahili)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Woman, Kenya | tiny-voca | adoamesh/tiny-voca-swahili (WAXAL swa_tts) | CC-BY-SA-4.0 |
+| Woman 2, Kenya | tiny-voca | adoamesh/tiny-voca-swahili (WAXAL swa_tts) | CC-BY-SA-4.0 |
+| Lanfrica, Democratic Republic of the Congo | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
+
+## Swedish (Svenska)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Nst, Sweden | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+| Lisa, Sweden | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
+
+## Swiss German (Schwiizerdütsch)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Aargau, Switzerland | Piper | d41k4n/piper-swissdial (SwissDial; INT8: animeshahilya) | CC-BY-NC-4.0 |
+| Basel, Switzerland | Piper | d41k4n/piper-swissdial (SwissDial; INT8: animeshahilya) | CC-BY-NC-4.0 |
+| Bern, Switzerland | Piper | d41k4n/piper-swissdial (SwissDial; INT8: animeshahilya) | CC-BY-NC-4.0 |
+| Graubuenden, Switzerland | Piper | d41k4n/piper-swissdial (SwissDial; INT8: animeshahilya) | CC-BY-NC-4.0 |
+| Luzern, Switzerland | Piper | d41k4n/piper-swissdial (SwissDial; INT8: animeshahilya) | CC-BY-NC-4.0 |
+| St gallen, Switzerland | Piper | d41k4n/piper-swissdial (SwissDial; INT8: animeshahilya) | CC-BY-NC-4.0 |
+| Wallis, Switzerland | Piper | d41k4n/piper-swissdial (SwissDial; INT8: animeshahilya) | CC-BY-NC-4.0 |
+| Zuerich, Switzerland | Piper | d41k4n/piper-swissdial (SwissDial; INT8: animeshahilya) | CC-BY-NC-4.0 |
+
+## Tamil (தமிழ்)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Indic, India | tiny-voca | RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa) | CC-BY-4.0 |
+| Siddhant, India | Paradee | sivasub987/paradee-tamil-tts (derived from ai4bharat/Rasa, CC BY 4.0) | Apache-2.0 |
+| Male, India | Paradee | sivasub987/paradee-tamil-tts (derived from ai4bharat/Rasa, CC BY 4.0) | Apache-2.0 |
+| Female, India | Paradee | sivasub987/paradee-tamil-tts (derived from ai4bharat/Rasa, CC BY 4.0) | Apache-2.0 |
+| Kayal, India | Paradee | sivasub987/paradee-tamil-tts (derived from ai4bharat/Rasa, CC BY 4.0) | Apache-2.0 |
+| Rasa male, India | Rasa | tinisoft (INT8: animeshahilya) | CC BY 4.0 |
+| Rasa female, India | Rasa | tinisoft (INT8: animeshahilya) | CC BY 4.0 |
+| Google, India | Piper | OpenSLR 65 (Google) | CC-BY-SA-4.0 |
+
+## Telugu (తెలుగు)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Indic, India | tiny-voca | RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa) | CC-BY-4.0 |
+| Google, India | Piper | OpenSLR 66 (Google), rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-SA-4.0 |
+| Padmavathi, India | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-4.0 |
+| Maya, India | Piper | rhasspy/piper-voices (INT8: animeshahilya) | IIT Madras Indic TTS licence |
+
+## Turkish (Türkçe)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Clarvia, woman, Turkey | tiny-voca | wite-tech/clarvia-tts-tiny (trained on synthetic speech) | Apache-2.0 |
+| Clarvia, man, Turkey | tiny-voca | wite-tech/clarvia-tts-tiny (trained on synthetic speech) | Apache-2.0 |
+| Dfki, Turkey | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
+| Woman, Turkey | tiny-voca | oddadmix/tiny-voca-turkish (v2; trained on synthetic speech) | Apache-2.0 |
+| Man, Turkey | tiny-voca | oddadmix/tiny-voca-turkish (v2; trained on synthetic speech) | Apache-2.0 |
+
+## Ukrainian (украї́нська мо́ва)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Oleksa, Ukraine | Piper | rhasspy/piper-voices (INT8: animeshahilya) | Apache-2.0 |
+| Mykyta, Ukraine | Piper | rhasspy/piper-voices (INT8: animeshahilya) | Apache-2.0 |
+
+## Urdu (اردو)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Woman, Pakistan | tiny-voca | oddadmix/tiny-voca-urdu (trained on synthetic speech) | Apache-2.0 |
+| Man, Pakistan | tiny-voca | oddadmix/tiny-voca-urdu (trained on synthetic speech) | Apache-2.0 |
+| Tiny urdu, Pakistan | tiny-voca | zafar205/tiny-urdu-tts (tiny-voca fine-tuned on UrduTTS) | Apache-2.0 (training data UrduTTS: CC BY-NC 4.0) |
+| Aegis female, Pakistan | Piper | rhasspy/piper-voices (INT8: animeshahilya) | MIT |
+| Fasih, Pakistan | Piper | rhasspy/piper-voices (INT8: animeshahilya) | MIT |
+
+## Uzbek (Oʻzbekcha)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Cv30fd02, Uzbekistan | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0-1.0 |
+
+## Vietnamese (Tiếng Việt)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Vais1000, Vietnam | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-4.0 |
+
+## Welsh (Cymraeg)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Gwryw gogleddol, Great Britain | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
+| Bu tts, Great Britain | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY |

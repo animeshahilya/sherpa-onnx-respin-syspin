@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 REPO = "ai4bharat/vits_rasa_13"
-OUT_DIR = Path(__file__).parent / "vits-rasa-13"
+OUT_DIR = Path(__file__).resolve().parent.parent / "tokens" / "vits-rasa-13"
 MODEL_ID = "vits-rasa-13"
 
 # sid plan: NEW languages first (repo already covers hi/bn/te/kn/mr/gu/bho/hne/mai/mag/en)

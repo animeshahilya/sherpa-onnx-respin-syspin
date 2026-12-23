@@ -22,7 +22,7 @@ Mimi's own streaming (pocket-tts StreamingConv1d / StreamingConvTranspose1d /
 StreamingMultiheadAttention) mutates those buffers in place; here the same arithmetic writes new
 tensors instead.
 
-  python build_pocket_stream.py      (pocketvenv) -> release_assets_pocket/pocket-decoder-stream*.onnx
+  python build_pocket_stream.py      (pocketvenv) -> work/pocket-v2/pocket-decoder-stream*.onnx
 
 Checks: decoding a chunk in pieces (2, 2, 4, 8, rest - the app's schedule) equals the fresh-state
 decoder on the whole chunk, in PyTorch and in ONNX Runtime, float and INT8.
@@ -191,7 +191,7 @@ def check_ops(path, opset):
     import onnxruntime as ort
     from onnx import defs
     have = set()
-    for line in open(bp.Path(__file__).parent.parent / "espeak-ng/android/tools/ort-voices/voices_ops.config",
+    for line in open(bp.Path(__file__).resolve().parent.parent.parent / "espeak-ng/android/tools/ort-voices/voices_ops.config",
                      encoding="utf-8"):
         if line.strip() and not line.startswith("#"):
             dom, ver, ops = line.strip().split(";")

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """int8-v4: the kept rhasspy voices that Piper retrained upstream (November 2026).
 
-Compares each kept rhasspy voice's cached original (piper_src/) with the model
-Hugging Face serves now. Changed ones are fetched into piper_src_v4/ (the old
+Compares each kept rhasspy voice's cached original (work/originals/piper/) with the model
+Hugging Face serves now. Changed ones are fetched into work/originals/piper-2026-11/ (the old
 originals stay, for A/B grading) and shrunk with build_small.quantize into
-release_assets_int8_v4/ under the same file names, configs copied unchanged.
+work/int8-v4/ under the same file names, configs copied unchanged.
 
   python build_refresh.py ESPEAK_NG/android/assets/piper
 """
@@ -17,9 +17,9 @@ from pathlib import Path
 
 import build_small
 
-BASE = Path(__file__).parent
-SRC = BASE / "piper_src_v4"
-OUT = BASE / "release_assets_int8_v4"
+BASE = Path(__file__).resolve().parent.parent
+SRC = BASE / "work/originals/piper-2026-11"
+OUT = BASE / "work/int8-v4"
 
 
 def md5(p):

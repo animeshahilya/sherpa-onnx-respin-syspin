@@ -17,7 +17,7 @@ Pocket TTS is a flow language model over Mimi codec latents (12.5 frames a secon
   <voice>.bin        the voice: the flow LM's KV cache after its audio prompt (Kyutai's
                      precomputed voice states), float16, [L, 2, 1, P, H, D]; P in its .json.
 
-  python build_pocket.py           -> release_assets_pocket/ and a parity report
+  python build_pocket.py           -> work/pocket-v2/ and a parity report
 
 Parity: the original pocket-tts generation and an ONNX Runtime loop over these files,
 with the same seeded noise, must make the same latents and audio.
@@ -39,7 +39,7 @@ from pocket_tts.modules.stateful_module import init_states
 from pocket_tts.utils.utils import download_if_necessary, get_predefined_voice
 
 LANGUAGE = "english_18m_refl_2026-10"
-OUT = Path(__file__).resolve().parent / "release_assets_pocket"
+OUT = Path(__file__).resolve().parent.parent / "work/pocket-v2"
 VOICES = ["alba", "anna", "azelma", "bill_boerst", "caro_davy", "charles", "cosette", "eponine",
           "eve", "fantine", "george", "jane", "javert", "jean", "marius", "mary", "michael", "paul",
           "peter_yearsley", "stuart_bell", "vera"]

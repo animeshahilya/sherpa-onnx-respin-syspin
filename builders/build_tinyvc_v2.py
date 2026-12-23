@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Community tiny-voca models for the espeak-ng app (release tinyvc-v2).
 
-Builds configs and stages verified ORT models into release_assets_tinyvc_v2/:
+Builds configs and stages verified ORT models into work/tinyvc-v2/:
   - pt_PT: joserui/tiny-voca-pt-pt (v2.1.1, Apache-2.0) -> tiny-voca-pt.onnx
   - tr_TR: oddadmix/tiny-voca-turkish (v2, Apache-2.0) -> tiny-voca-tr.onnx
   - sw_KE: adoamesh/tiny-voca-swahili (55k, CC-BY-SA-4.0) -> tiny-voca-sw.onnx
@@ -12,10 +12,10 @@ import shutil
 
 import build_tinyvoca
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAND = os.path.join(os.path.dirname(HERE), "voice-eval", "candidates", "new_1213")
 OPS_CFG = os.path.join(os.path.dirname(HERE), "espeak-ng", "android", "tools", "ort-voices", "voices_ops.config")
-OUT = os.path.join(HERE, "release_assets_tinyvc_v2")
+OUT = os.path.join(HERE, "work/tinyvc-v2")
 RELEASE = "tinyvc-v2"
 
 PT_REPLACE = {"ɑ": "a", "ə": "ɨ", "ɪ": "j", "ʊ": "u", "ɹ": "ɾ", "ŋ": "n", "ː": ""}

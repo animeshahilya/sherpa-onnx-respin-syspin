@@ -25,6 +25,7 @@ keyed (run it with the app's ONNX Runtime version: 1.32).
 
   python build_tinyvoca.py <tiny-voca onnx> <out onnx> [<tiny-voca config.json>]
 """
+import os
 import sys
 
 import numpy as np
@@ -255,7 +256,7 @@ def configs(tv_config, out_dir):
         print("wrote", path)
 
 
-OPS_CONFIG = "../espeak-ng/android/tools/ort-voices/voices_ops.config"
+OPS_CONFIG = os.path.dirname(os.path.abspath(__file__)) + "/../../espeak-ng/android/tools/ort-voices/voices_ops.config"
 
 
 def check_ops(path, ops_config=OPS_CONFIG):

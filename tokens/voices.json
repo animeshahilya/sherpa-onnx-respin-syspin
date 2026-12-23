@@ -13,17 +13,16 @@
         "fullName": "Kavya — Hindi Female",
         "gender": "female",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 1.05,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-hi-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-hi-female-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-hi-female-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-hi-female-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-hi-female-tokens.txt",
         "engine": "syspin",
         "sid": 0
       },
@@ -33,17 +32,16 @@
         "fullName": "Vihaan — Hindi Male",
         "gender": "male",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-hi-male.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-hi-male-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-hi-male-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-hi-male-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-hi-male-tokens.txt",
         "engine": "syspin",
         "sid": 0
       }
@@ -63,17 +61,16 @@
         "fullName": "Riya — Bengali Female",
         "gender": "female",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-bn-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-bn-female-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-bn-female-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-bn-female-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-bn-female-tokens.txt",
         "engine": "syspin",
         "sid": 0
       },
@@ -83,17 +80,16 @@
         "fullName": "Sourav — Bengali Male",
         "gender": "male",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-bn-male.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-bn-male-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-bn-male-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-bn-male-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-bn-male-tokens.txt",
         "engine": "syspin",
         "sid": 0
       },
@@ -115,9 +111,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-bn-female-alt.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       },
       {
         "id": "vits-rasa-bn-male-alt",
@@ -137,9 +131,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-bn-male-alt.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       }
     ]
   },
@@ -157,17 +149,16 @@
         "fullName": "Sireesha — Telugu Female",
         "gender": "female",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 0.95,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-te-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-te-female-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-te-female-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-te-female-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-te-female-tokens.txt",
         "engine": "syspin",
         "sid": 0
       },
@@ -177,17 +168,16 @@
         "fullName": "Aditya — Telugu Male",
         "gender": "male",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 1.05,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-te-male.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-te-male-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-te-male-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-te-male-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-te-male-tokens.txt",
         "engine": "syspin",
         "sid": 0
       },
@@ -209,9 +199,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-te-female-alt.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       }
     ]
   },
@@ -229,17 +217,16 @@
         "fullName": "Ananya — Kannada Female",
         "gender": "female",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-kn-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-kn-female-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-kn-female-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-kn-female-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-kn-female-tokens.txt",
         "engine": "syspin",
         "sid": 0
       },
@@ -249,17 +236,16 @@
         "fullName": "Vikram — Kannada Male",
         "gender": "male",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-kn-male.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-kn-male-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-kn-male-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-kn-male-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-kn-male-tokens.txt",
         "engine": "syspin",
         "sid": 0
       },
@@ -281,9 +267,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-kn-female-alt.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       },
       {
         "id": "vits-rasa-kn-male-alt",
@@ -303,9 +287,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-kn-male-alt.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       }
     ]
   },
@@ -323,17 +305,16 @@
         "fullName": "Sneha — Marathi Female",
         "gender": "female",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 0.95,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-mr-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-mr-female-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-mr-female-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-mr-female-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-mr-female-tokens.txt",
         "engine": "syspin",
         "sid": 0
       },
@@ -343,17 +324,16 @@
         "fullName": "Omkar — Marathi Male",
         "gender": "male",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 1.05,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-mr-male.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-mr-male-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-mr-male-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-mr-male-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-mr-male-tokens.txt",
         "engine": "syspin",
         "sid": 0
       },
@@ -375,9 +355,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-mr-female-alt.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       },
       {
         "id": "vits-rasa-mr-male-alt",
@@ -397,9 +375,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-mr-male-alt.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       }
     ]
   },
@@ -417,17 +393,16 @@
         "fullName": "Hetal — Gujarati Female",
         "gender": "female",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 1.05,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-gu-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-gu-female-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-gu-female-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-gu-female-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-gu-female-tokens.txt",
         "engine": "syspin",
         "sid": 0
       },
@@ -437,17 +412,16 @@
         "fullName": "Jay — Gujarati Male",
         "gender": "male",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 1.1,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-gu-male.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-gu-male-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-gu-male-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-gu-male-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-gu-male-tokens.txt",
         "engine": "syspin",
         "sid": 0
       }
@@ -467,17 +441,16 @@
         "fullName": "Kajal — Bhojpuri Female",
         "gender": "female",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-bho-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-bho-female-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-bho-female-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-bho-female-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-bho-female-tokens.txt",
         "engine": "syspin",
         "sid": 0
       },
@@ -487,17 +460,16 @@
         "fullName": "Ranjit — Bhojpuri Male",
         "gender": "male",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 0.9,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-bho-male.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-bho-male-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-bho-male-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-bho-male-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-bho-male-tokens.txt",
         "engine": "syspin",
         "sid": 0
       }
@@ -517,17 +489,16 @@
         "fullName": "Mamta — Chhattisgarhi Female",
         "gender": "female",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 0.95,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-hne-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-hne-female-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-hne-female-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-hne-female-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-hne-female-tokens.txt",
         "engine": "syspin",
         "sid": 0
       },
@@ -537,17 +508,16 @@
         "fullName": "Bhupesh — Chhattisgarhi Male",
         "gender": "male",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 0.9,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-hne-male.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-hne-male-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-hne-male-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-hne-male-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-hne-male-tokens.txt",
         "engine": "syspin",
         "sid": 0
       }
@@ -567,17 +537,16 @@
         "fullName": "Janaki — Maithili Female",
         "gender": "female",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-mai-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-mai-female-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-mai-female-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-mai-female-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-mai-female-tokens.txt",
         "engine": "syspin",
         "sid": 0
       },
@@ -587,17 +556,16 @@
         "fullName": "Mithilesh — Maithili Male",
         "gender": "male",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 0.9,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-mai-male.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-mai-male-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-mai-male-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-mai-male-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-mai-male-tokens.txt",
         "engine": "syspin",
         "sid": 0
       },
@@ -619,9 +587,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-mai-male-alt.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       }
     ]
   },
@@ -639,17 +605,16 @@
         "fullName": "Poonam — Magahi Female",
         "gender": "female",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 1.1,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-mag-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-mag-female-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-mag-female-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-mag-female-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-mag-female-tokens.txt",
         "engine": "syspin",
         "sid": 0
       },
@@ -659,17 +624,16 @@
         "fullName": "Rakesh — Magahi Male",
         "gender": "male",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 1.05,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-mag-male.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-mag-male-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-mag-male-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-mag-male-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-mag-male-tokens.txt",
         "engine": "syspin",
         "sid": 0
       }
@@ -689,17 +653,16 @@
         "fullName": "Priya — Indian English Female",
         "gender": "female",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 0.95,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-en-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-en-female-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-en-female-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-en-female-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-en-female-tokens.txt",
         "engine": "syspin",
         "sid": 0
       },
@@ -709,17 +672,16 @@
         "fullName": "Rahul — Indian English Male",
         "gender": "male",
         "sampleRate": 22050,
-        "precision": "weight-only FP16",
-        "sizeMB": 55,
+        "precision": "FP32",
+        "sizeMB": 109,
         "recommended": {
           "noise_scale": 0.667,
           "noise_scale_w": 0.8,
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-syspin-en-male.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-en-male-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.1.0-fp16/vits-syspin-en-male-tokens.txt",
+        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-en-male-model.onnx",
+        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v1.0.0/vits-syspin-en-male-tokens.txt",
         "engine": "syspin",
         "sid": 0
       }
@@ -751,9 +713,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-asm-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       },
       {
         "id": "vits-rasa-asm-male",
@@ -773,9 +733,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-asm-male.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       }
     ]
   },
@@ -805,9 +763,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-brx-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       },
       {
         "id": "vits-rasa-brx-male",
@@ -827,9 +783,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-brx-male.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       }
     ]
   },
@@ -859,9 +813,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-doi-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       },
       {
         "id": "vits-rasa-doi-male",
@@ -881,9 +833,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-doi-male.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       }
     ]
   },
@@ -913,9 +863,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-mal-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       }
     ]
   },
@@ -945,9 +893,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-ne-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       }
     ]
   },
@@ -977,9 +923,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-pan-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       },
       {
         "id": "vits-rasa-pan-male",
@@ -999,9 +943,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-pan-male.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       }
     ]
   },
@@ -1031,9 +973,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-san-male.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       }
     ]
   },
@@ -1063,9 +1003,7 @@
           "length_scale": 1.0,
           "speed": 1.0
         },
-        "sample": "samples/vits-rasa-tam-female.mp3",
-        "model": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-model.onnx",
-        "tokens": "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/v2.0.0-rasa-fp16/vits-rasa-13-tokens.txt"
+        "tokens": "tokens/vits-rasa-13/tokens.txt"
       }
     ]
   }

@@ -3,8 +3,8 @@
 (phoneme_type "text": characters in, no phonemizer), such as the espeak-ng
 Android fork's natural voices.
 
-Writes release_assets_piper/<key>.onnx.json (uploaded to the piper-v2 release)
-and release_assets_piper/catalog.json, entries for that app's extra_voices.json.
+Writes work/piper-v2/<key>.onnx.json (uploaded to the piper-v2 release)
+and work/piper-v2/catalog.json, entries for that app's extra_voices.json.
 
 Each config maps Piper's pad/start/end ("_", "^", "$") to the model's blank,
 so Piper's phonemes_to_ids() yields the add_blank interspersal the models were
@@ -22,8 +22,8 @@ import hashlib
 import json
 from pathlib import Path
 
-BASE = Path(__file__).parent
-OUT = BASE / "release_assets_piper"
+BASE = Path(__file__).resolve().parent.parent
+OUT = BASE / "work/piper-v2"
 RELEASES = "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/"
 # Configs for SYSPIN + Rasa (one per voice; its -compact twins stay in the
 # release for apps up to 2.9). piper-v1 keeps the older ones for apps that
@@ -32,25 +32,25 @@ CONFIG_TAG = "piper-v2"
 # SYSPIN that reads noise_scale/noise_w from `scales` (build_syspin_scales.py),
 # Standard and Compact; v1.1.0-fp16/compact-v1 keep the older exports.
 SYSPIN_TAG = "syspin-v2"
-SYSPIN_DIR = BASE / "release_assets_syspin_v2"
+SYSPIN_DIR = BASE / "work/syspin-v2"
 # The value those exports had frozen: the default sound stays the same.
 SYSPIN_NOISE_W = 1.0
 # Rasa with a speaking style per speaker (build_rasa_styles.py), own release:
 # piper-v1/compact-v1 keep the all-ALEXA files for apps that pinned them.
 RASA_TAG = "rasa-v2"
-RASA_DIR = BASE / "release_assets_rasa_v2"
+RASA_DIR = BASE / "work/rasa-v2"
 RASA_MODEL = RASA_DIR / "vits-rasa-13-piper-model.onnx"
 # Compact tier (build_compact.py): INT8 decoders, models + configs in their own release.
 COMPACT_TAG = "compact-v1"
-COMPACT_DIR = BASE / "release_assets_compact"
+COMPACT_DIR = BASE / "work/compact"
 COMPACT_CONFIGS = COMPACT_DIR / "configs"
 # Every kept voice with INT8 weights (build_small.py), under its own file
 # name: Standard and Compact alike. syspin-v2, rasa-v2 and compact-v1 keep
 # the float files for apps that pinned them.
 INT8_TAG = "int8-v1"
-INT8_DIR = BASE / "release_assets_int8"
+INT8_DIR = BASE / "work/int8-v1"
 APP_ASSETS = BASE.parent / "espeak-ng" / "android" / "assets" / "piper"
-PIPER_SRC = BASE / "piper_src"
+PIPER_SRC = BASE / "work/originals/piper"
 # Piper "high" voices given a Compact version: licence from each MODEL_CARD.
 # Not here: en_US-lessac (Blizzard 2013 licence, no redistribution),
 # en_US-ryan (CC BY-NC-SA), es_MX-claude and en_US-libritts (older exports
@@ -138,7 +138,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     COMPACT_CONFIGS.mkdir(parents=True, exist_ok=True)
     catalog = {}
-    for group in json.loads((BASE / "voices.json").read_text(encoding="utf-8")):
+    for group in json.loads((BASE / "tokens" / "voices.json").read_text(encoding="utf-8")):
         lc = group["langCode"]
         for v in group["voices"]:
             rasa = v.get("engine") == "rasa"
@@ -148,11 +148,11 @@ def main():
             key = f"{code}-{slug}-medium"
 
             if rasa:
-                tokens = read_tokens(BASE / "vits-rasa-13" / "tokens.txt")
+                tokens = read_tokens(BASE / "tokens" / "vits-rasa-13" / "tokens.txt")
                 blank, model = 0, RASA_MODEL
                 model_path = f"{RASA_TAG}/{RASA_MODEL.name}"
             else:
-                tokens = read_tokens(BASE / v["id"] / "tokens.txt")
+                tokens = read_tokens(BASE / "tokens" / v["id"] / "tokens.txt")
                 model = SYSPIN_DIR / f"{v['id']}-model.onnx"
                 meta = {p.key: p.value for p in onnx.load(str(model), load_external_data=False).metadata_props}
                 blank = int(meta["blank_id"])
@@ -205,7 +205,6 @@ def main():
             catalog[key] = entry
     add_piper_compact(catalog)
     add_piper_int8(catalog)
-    write_npu_list(catalog)
     (OUT / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
     print(f"{len(catalog)} configs -> {OUT}")
 
@@ -267,34 +266,6 @@ def add_piper_int8(catalog):
             "files": {f"{INT8_TAG}/{model.name}": file_entry(model),
                       f"{INT8_TAG}/{cfg.name}": file_entry(cfg)},
         }
-
-
-NPU_TAG = "npu-v1"
-NPU_DIR = BASE / "release_assets_npu"
-
-
-def write_npu_list(catalog):
-    """npu_decoders.json for the espeak-ng app's Snapdragon build: voice key ->
-    its INT8 NPU decoder (build_npu.py). The decoder reads the Standard
-    tensor names; the app's PiperSplit cuts Compact models at the same names
-    (their latent's quantize pair goes with the decoder)."""
-    voices = {}
-    for key, entry in catalog.items():
-        if entry["quality"] != "medium":
-            continue
-        model = next(p for p in entry["files"] if p.endswith(".onnx"))
-        name = model.split("/")[-1]
-        npu = NPU_DIR / ("vits-rasa-13-npu.onnx" if name.startswith("vits-rasa-13")
-                         else name.replace("-model.onnx", "-npu.onnx").replace("-compact.onnx", "-npu.onnx"))
-        if npu.is_file():
-            voices[key] = dict(file_entry(npu), path=f"{NPU_TAG}/{npu.name}")
-    for high in PIPER_COMPACT:
-        npu = NPU_DIR / f"{high[:-len('-high')]}-npu.onnx"
-        if npu.is_file():
-            voices[high] = dict(file_entry(npu), path=f"{NPU_TAG}/{npu.name}")
-    out = {"base_url": RELEASES, "voices": dict(sorted(voices.items()))}
-    (OUT / "npu_decoders.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
-    print(f"{len(voices)} voices with an NPU decoder")
 
 
 if __name__ == "__main__":

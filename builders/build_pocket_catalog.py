@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The espeak-ng app's Pocket TTS voices (release pocket-v2) from release_assets_pocket/.
+"""The espeak-ng app's Pocket TTS voices (release pocket-v2) from work/pocket-v2/.
 
 pocket-v2 (2026-12-01) is the whole set: the flow model, the streaming decoder
 (build_pocket_stream.py), tokenizer, pocket.json, voice states and configs. pocket-v1 (the
@@ -20,8 +20,8 @@ import os
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-SRC = HERE / "release_assets_pocket"
+HERE = Path(__file__).resolve().parent.parent
+SRC = HERE / "work/pocket-v2"
 TAG = "pocket-v2"
 BASE_URL = "https://github.com/animeshahilya/sherpa-onnx-respin-syspin/releases/download/"
 LANGUAGE = {"code": "en_US", "family": "en", "region": "US", "name_native": "English",

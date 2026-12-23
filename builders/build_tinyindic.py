@@ -15,7 +15,7 @@ Then INT8 weights (build_small.quantize, MatMul/Gemm too), the operator check at
 opset, and one config per voice (phoneme_type "tiny_voca", a "tiny_indic" block carrying the
 model's own front-end tables: TinyIndic.java and tokenize() below read eSpeak's IPA with them).
 
-  python build_tinyindic.py <indic.onnx> <rl10x repo checkout> [langs]   -> release_assets_tinyindic/
+  python build_tinyindic.py <indic.onnx> <rl10x repo checkout> [langs]   -> work/tinyindic-v1/
 """
 import json
 import os
@@ -30,7 +30,7 @@ import build_tinyvoca
 from build_tinyvoca import const, node
 
 RELEASE = "tinyindic-v1"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "release_assets_tinyindic")
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "work/tinyindic-v1")
 MODEL = "tiny-voca-indic.onnx"
 SOURCE = "RL10x/tiny-voca-indic-30m"
 # Model voice order (the checkpoint's) and the app's language for each

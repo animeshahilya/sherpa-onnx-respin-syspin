@@ -12,7 +12,7 @@ pack scales, rename inputs) -> weight-only FP16 -> ORT verify.
   python build_rasa_stock.py --verify     # sherpa-onnx smoke test (12 priority sids)
 
 Outputs: vits-rasa-13/model.onnx (+tokens.txt, committed), release asset
-release_assets_rasa/vits-rasa-13-model.onnx (uploaded to GitHub Release, not git).
+work/rasa/vits-rasa-13-model.onnx (uploaded to GitHub Release, not git).
 """
 
 import argparse
@@ -20,10 +20,10 @@ import shutil
 import sys
 from pathlib import Path
 
-BASE = Path(__file__).parent
-SRC_DIR = BASE / "rasa_src"
-OUT_DIR = BASE / "vits-rasa-13"
-ASSETS = BASE / "release_assets_rasa"
+BASE = Path(__file__).resolve().parent.parent
+SRC_DIR = BASE / "work/originals/rasa"
+OUT_DIR = BASE / "tokens" / "vits-rasa-13"
+ASSETS = BASE / "work/rasa"
 UPSTREAM = "MatiasLin/sherpa-onnx-vits-rasa-13"
 EMOTION_NEUTRAL = 0
 PRIORITY_SIDS = {18: "Tamil", 11: "Malayalam", 15: "Punjabi-F", 16: "Punjabi-M",

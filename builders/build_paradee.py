@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Paradee 8M models for the espeak-ng app (release paradee-v1).
 
-Stages slim-ORT-verified models and builds .onnx.json configs in release_assets_paradee/:
+Stages slim-ORT-verified models and builds .onnx.json configs in work/paradee-v1/:
   - eraldohug/Paradee-8M-PtBr (Apache-2.0): paradee-pt_br-alex.onnx, paradee-pt_br-dora.onnx
   - sivasub987/paradee-tamil-tts (Apache-2.0, AI4Bharat Rasa CC-BY-4.0): paradee-ta.onnx
 """
@@ -12,10 +12,10 @@ import sys
 
 import build_tinyvoca
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAND = os.path.join(os.path.dirname(HERE), "voice-eval", "candidates", "new_1213")
 OPS_CFG = os.path.join(os.path.dirname(HERE), "espeak-ng", "android", "tools", "ort-voices", "voices_ops.config")
-OUT = os.path.join(HERE, "release_assets_paradee")
+OUT = os.path.join(HERE, "work/paradee-v1")
 RELEASE = "paradee-v1"
 
 TA_VOICES = [
