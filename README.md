@@ -16,6 +16,7 @@ This project began with the RESPIN and SYSPIN voices, so its address still carri
 | SYSPIN and Rasa | India | `int8-v1`, `piper-v2` (settings), `v1.0.0` (originals) | `export_respin_syspin_to_onnx.py`, `build_rasa_stock.py`, `build_compact.py`, `build_piper_configs.py` |
 | tiny-voca | English, Spanish, French, Arabic, Russian, Portuguese, Turkish, Swahili, Urdu, Greek, Italian, Persian, Vietnamese, Japanese, Indian languages | `fast-v1`, `community-v1`; settings in `tinyvoca-v1`, `tinyvc-v1`, `tinyvc-v2`, `tinyru-v1`, `tinyurdu-v1`, `tinyindic-v1`, `tinyvanya-v1`, `emma-v1` | `build_tiny*.py`, `build_community.py` (its Japanese dictionary: `build_japanese_dict.py`), `build_emma.py`, `build_fast.py`, `fast_tinyvoca.py` |
 | Kitten | English, German, Portuguese, Italian, Hindi | `kitten-v1`, `kitten-v2` | `build_kitten.py` |
+| Kokoro | English | `kitten-v3` | `export_kokoro.py`, `build_kokoro.py` |
 | Pocket | English | `pocket-v2`, `fast-v1` | `build_pocket*.py`, `fast_pocket.py` |
 | Paradee | Brazilian Portuguese, Tamil | `fast-v1`; settings in `paradee-v1` | `build_paradee.py`, `fast_engines.py` |
 | Vekol | Central Kurdish | `ckb-v1` | `build_vekol.py` |

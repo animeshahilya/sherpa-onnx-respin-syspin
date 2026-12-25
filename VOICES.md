@@ -1,6 +1,6 @@
 # All voices
 
-233 offline voices in 69 languages, for the eSpeak NG Advanced Android app and NVDA add-on. Made by `builders/build_site.py`; do not edit.
+239 offline voices in 69 languages, for the eSpeak NG Advanced Android app and NVDA add-on. Made by `builders/build_site.py`; do not edit.
 
 ## Afrikaans
 
@@ -154,6 +154,12 @@
 | Hfc female, United States | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
 | Amy, United States | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
 | Rahul, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
+| Heart, United States | Kokoro | kirillvh/Kokoro-Turbo, on hexgrad/Kokoro-82M | Apache-2.0 |
+| Bella, United States | Kokoro | kirillvh/Kokoro-Turbo, on hexgrad/Kokoro-82M | Apache-2.0 |
+| Michael, United States | Kokoro | kirillvh/Kokoro-Turbo, on hexgrad/Kokoro-82M | Apache-2.0 |
+| Fenrir, United States | Kokoro | kirillvh/Kokoro-Turbo, on hexgrad/Kokoro-82M | Apache-2.0 |
+| Emma, Great Britain | Kokoro | kirillvh/Kokoro-Turbo, on hexgrad/Kokoro-82M | Apache-2.0 |
+| Fable, Great Britain | Kokoro | kirillvh/Kokoro-Turbo, on hexgrad/Kokoro-82M | Apache-2.0 |
 | Anna, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
 | Bill boerst, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC0 (Voice-Zero, LibriVox) |
 | Charles, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |

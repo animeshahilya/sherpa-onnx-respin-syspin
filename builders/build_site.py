@@ -19,7 +19,7 @@ REPO = "https://github.com/animeshahilya/sherpa-onnx-respin-syspin"
 TITLE = "eSpeak NG Advanced voices"
 # phrase in the source or model path -> family; the first match counts
 FAMILIES = [("syspin", "SYSPIN"), ("paradee", "Paradee"), ("tiny-voca", "tiny-voca"), ("tiny-urdu", "tiny-voca"),
-            ("tiny-vanya", "tiny-voca"), ("clarvia", "tiny-voca"), ("kitten", "Kitten"), ("pocket", "Pocket"), ("vekol", "Vekol"),
+            ("tiny-vanya", "tiny-voca"), ("clarvia", "tiny-voca"), ("kokoro-turbo", "Kokoro"), ("kitten", "Kitten"), ("pocket", "Pocket"), ("vekol", "Vekol"),
             ("rasa", "Rasa")]
 
 
@@ -30,7 +30,7 @@ def family(v):
 
 def title(v):
     name = v["name"].replace("_", " ")
-    for word in ("tiny voca", "kitten", "pocket", "paradee"):  # the family is said beside the name
+    for word in ("tiny voca", "kitten", "kokoro", "pocket", "paradee"):  # the family is said beside the name
         name = name.removeprefix(word + " ")
     m = re.fullmatch(r"(?:(.*) )?([fm])(\d*)", name)  # "story f" -> "Story, woman"
     if m:

@@ -47,7 +47,7 @@ MIN_SIZE = 1024  # scalars and shape constants stay as they are
 def _weights(model, matmul=False):
     """initializer -> axis of its output channels, for Conv / ConvTranspose
     weights and embeddings, looking through an fp16 weight's widening Cast;
-    with matmul, also MatMul / Gemm weights (transformer voices: Pocket TTS)."""
+    with matmul, also MatMul / Gemm / LSTM weights (transformer voices: Pocket TTS, Kokoro)."""
     inits = {t.name for t in model.graph.initializer}
     via = {n.output[0]: n.input[0] for n in model.graph.node
            if n.op_type == "Cast" and n.input[0] in inits}
@@ -66,6 +66,11 @@ def _weights(model, matmul=False):
         elif matmul and n.op_type == "Gemm":
             trans_b = next((a.i for a in n.attribute if a.name == "transB"), 0)
             name, axis = n.input[1], 0 if trans_b else 1
+        elif matmul and n.op_type == "LSTM":
+            for name in n.input[1:3]:  # [directions, 4 x hidden, in]
+                if name in inits:
+                    out.setdefault(name, 1)
+            continue
         else:
             continue
         if name in half:
@@ -110,7 +115,7 @@ def _fold_upcasts(model):
     g.initializer.extend(inits.values())
 
 
-def _half_decoder(model):
+def _half_decoder(model, ops=HALF_OPS):
     """The HiFi-GAN decoder computes in fp16, its weights stored fp16: ARM
     phones have native fp16 arithmetic (Pixel 8, SYSPIN decoder 2.0x -> 2.8x
     real time; 62-78 dB SNR against float32, i.e. the same sound). conv_pre
@@ -119,7 +124,7 @@ def _half_decoder(model):
     One Cast where float meets fp16, each named into the decoder."""
     g = model.graph
     prefix = lambda name: next(p for p in DECODER_PREFIXES if name.startswith(p))
-    half = [n for n in g.node if n.name.startswith(DECODER_PREFIXES) and n.op_type in HALF_OPS
+    half = [n for n in g.node if n.name.startswith(DECODER_PREFIXES) and n.op_type in ops
             and "conv_pre" not in n.name]
     inside = {id(n) for n in half}
     made = {o for n in half for o in n.output}
@@ -220,18 +225,20 @@ def _name_decoder(model):
 TEXT_SIDE = ("enc_p.", "dp.", "emb_g.")
 
 
-def quantize(src, dst, half_decoder=False, matmul=False, half_text=False):
+def quantize(src, dst, half_decoder=False, matmul=False, half_text=False, half_ops=HALF_OPS, half=()):
+    """half: weights whose names hold one of these are stored fp16, not INT8."""
     model = onnx.load(str(src))
     _name_decoder(model)
     if half_decoder:
         _fold_upcasts(model)
-        _half_decoder(model)
+        _half_decoder(model, half_ops)
     targets = _weights(model, matmul)
     inits, widen = [], {}
     for t in model.graph.initializer:
         a = numpy_helper.to_array(t)
         axis = targets.get(t.name)
-        if half_text and t.name.startswith(TEXT_SIDE) and a.dtype == np.float32 and a.size >= MIN_SIZE:
+        as_half = half_text and t.name.startswith(TEXT_SIDE) or any(h in t.name for h in half)
+        if as_half and a.dtype == np.float32 and a.size >= MIN_SIZE:
             inits.append(numpy_helper.from_array(a.astype(np.float16), t.name + "_h"))
             widen[t.name] = helper.make_node("Cast", [t.name + "_h"], [t.name], to=TensorProto.FLOAT,
                                              name=t.name + "_widen")
