@@ -51,9 +51,9 @@ MODELS = {
     "ada-en": ("ada", None, "en-us", "abishek-aiml/ada-tts-english-4.5m (a voice designed with Qwen3-TTS)", "Apache-2.0",
                {"r": "ɹ"}, None, {"warm": (0, "en_US-tiny_voca_ada")}),
 }
-# More voices of the English model that is hosted already (fast-v1): only a config each, graded with Ada
-ENGLISH = {"assistant_f": (0, "a000"), "news_f": (2, "nf2"), "news_m": (3, "nm2"), "story_m": (5, "sm3"), "promo_f": (6, "pf4"),
-           "promo_m": (7, "pm2")}
+# More voices of the English model that is hosted already (fast-v1): only a config each, graded with Ada.
+# Not "sm3" (story man) and "pf4" (promo woman): the model shouts them, over the top to the user's ear
+ENGLISH = {"assistant_f": (0, "a000"), "news_f": (2, "nf2"), "news_m": (3, "nm2"), "promo_m": (7, "pm2")}
 NOTICE = """community-v2: small community voices, repackaged for eSpeak NG Advanced
 (weights stored as INT8, graphs rewritten).
 
