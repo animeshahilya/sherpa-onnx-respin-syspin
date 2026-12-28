@@ -22,6 +22,7 @@ import build_small
 import build_tinyvoca
 import fast_tinyvoca
 import short_pause
+import small_tinyvoca
 
 RELEASE = c1.RELEASE = "community-v2"
 OUT = c1.OUT = os.path.join(c1.HERE, "work", RELEASE)
@@ -75,6 +76,7 @@ tiny-voca-de.onnx             tiny-voca-de v0.2.0, https://github.com/marselnena
                               (all six based on tiny-voca, https://github.com/n4ze3m/tiny-voca, Apache-2.0,
                               https://www.apache.org/licenses/LICENSE-2.0)
 tiny-voca-f2-m2.onnx          tiny-voca, https://github.com/n4ze3m/tiny-voca, Muhammed Nazeem, Apache-2.0
+tiny-voca-pt.onnx             tiny-voca-pt-pt v2.1.1, https://huggingface.co/joserui/tiny-voca-pt-pt, Apache-2.0
 en_US-tiny_voca_<style>       configs for tiny-voca-en.onnx of release fast-v1: tiny-voca-english,
                               https://huggingface.co/oddadmix/tiny-voca-english, Apache-2.0
 tiny-voca-kk.onnx             Tiny Voca Kazakh by Smit-TV, https://huggingface.co/Smit-TV/tiny-voca-kazakh, CC BY 4.0
@@ -169,21 +171,37 @@ def english_styles(patch):
 
 
 def first_voices(patch):
-    """F2 and M2, the first tiny-voca voices: the one model still stored in full, now INT8 like the rest (19.7 -> 6.4 MB)."""
-    model, configs = "tiny-voca-f2-m2.onnx", os.path.join(c1.HERE, "work/tinyvoca-v1")
+    """F2 and M2, the first tiny-voca voices: the one model still stored in full, now INT8 like the rest (19.7 -> 5.9 MB)."""
+    model = "tiny-voca-f2-m2.onnx"
     dst = os.path.join(OUT, model)
     if not os.path.exists(dst):
         build_small.quantize(os.path.join(c1.HERE, "work/fast-v1/tiny-voca.onnx"), dst, matmul=True)
+        small_tinyvoca.small(dst, dst)
         build_tinyvoca.check_ops(dst, c1.OPS)
-    for voice in ("f2", "m2"):
+    smaller(patch, model, "tinyvoca-v1", "en_US", ("f2", "m2"), "n4ze3m/tiny-voca" + SYNTHETIC.replace("synthetic", "Qwen3-TTS"))
+
+
+def portuguese(patch):
+    """Portugal's two voices, whose own weights were still fp16 (15.2 -> 10.4 MB, the sound 45-52 dB from the old file's)."""
+    model = "tiny-voca-pt.onnx"
+    dst = os.path.join(OUT, model)
+    if not os.path.exists(dst):
+        small_tinyvoca.small(os.path.join(c1.HERE, "work/fast-v1", model), dst)
+        build_tinyvoca.check_ops(dst, c1.OPS)
+    smaller(patch, model, "tinyvc-v2", "pt_PT", ("f07", "m02"), "joserui/tiny-voca-pt-pt (v2.1.1)")
+
+
+def smaller(patch, model, configs, locale, voices, source):
+    """Voices of an earlier release with a new model file and their old configs."""
+    for voice in voices:
         name = "tiny_voca_" + voice
-        key = f"en_US-{name}-medium"
-        with open(os.path.join(configs, key + ".onnx.json"), "rb") as f:
+        key = f"{locale}-{name}-medium"
+        with open(os.path.join(c1.HERE, "work", configs, key + ".onnx.json"), "rb") as f:
             raw = f.read()
         patch[key] = {"key": key, "name": name, "language": json.loads(raw)["language"], "quality": "medium", "num_speakers": 1,
-                      "base_url": c1.URL, "source": "n4ze3m/tiny-voca" + SYNTHETIC.replace("synthetic", "Qwen3-TTS"),
+                      "base_url": c1.URL, "source": source,
                       "license": "Apache-2.0",
-                      "files": {f"{RELEASE}/{model}": c1.entry(model), f"tinyvoca-v1/{key}.onnx.json":
+                      "files": {f"{RELEASE}/{model}": c1.entry(model), f"{configs}/{key}.onnx.json":
                                 {"size_bytes": len(raw), "md5_digest": hashlib.md5(raw).hexdigest()}}}
 
 
@@ -211,6 +229,7 @@ def main(src, only):
             build_small.quantize(own, q if tiny else dst, matmul=True)
             if tiny:
                 fast_tinyvoca.fast(q, dst)
+                small_tinyvoca.small(dst, dst)
             build_tinyvoca.check_ops(dst, c1.OPS)
             print(model, os.path.getsize(was), "->", os.path.getsize(dst), flush=True)
         if symbols is None:
@@ -238,6 +257,7 @@ def main(src, only):
                           "files": {f"{RELEASE}/{n}": c1.entry(n) for n in (model + ".onnx", key + ".onnx.json")}}
     english_styles(patch)
     first_voices(patch)
+    portuguese(patch)
     path = OUT + "-catalog_patch.json"
     if only and os.path.exists(path):
         with open(path, encoding="utf-8") as f:
