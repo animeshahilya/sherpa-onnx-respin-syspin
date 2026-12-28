@@ -45,7 +45,7 @@ SETS = {
                  "id": ["id_ID-tiny_voca_m-medium", "id_ID-tiny_voca_f-medium", "id_ID-news_tts-medium"],
                  "bg": ["bg_BG-glas_m1-medium", "bg_BG-glas_m2-medium", "bg_BG-glas_f1-medium", "bg_BG-dimitar-medium"]},
     },
-    # Kale (build_kale.py), Ada and the English model's other styles, 2026-12-28. By the mean of two rounds
+    # Kale (build_kale.py), Ada, German, Kazakh and the English model's other styles, 2026-12-28. By the mean of two rounds
     # (scratch/voice-eval, studio-en-2026-12-28/results.md); a language's order starts with these, the rest follow.
     "studio": {
         "patch": ["work/community-v2-catalog_patch.json", "work/kitten-v4/catalog_entries.json"],
@@ -60,6 +60,10 @@ SETS = {
                          "en_US-tiny_voca_news_m-medium",
                          "en_US-kale_kenzie_lively-medium", "en_GB-kale_amy_news-medium",
                          "en_GB-kale_jack_news-medium"]},
+        "kept": {"de": ["de_DE-kitten_lukas-medium", "de_DE-kitten_mia-medium", "de_DE-kitten_paul-medium",
+                        "de_DE-tiny_voca_m-medium", "de_DE-kitten_anna-medium", "de_DE-tiny_voca_f-medium",
+                        "de_DE-thorsten-high", "de_DE-thorsten_scratch-medium"],
+                 "kk": ["kk_KZ-tiny_voca_f-medium", "kk_KZ-tiny_voca_m-medium", "kk_KZ-issai-high"]},
     },
 }
 

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Stages release community-v2: Chinese, Korean, Uzbek, Indonesian and Bulgarian voices (2026-12-26), Ada in English (2026-12-28).
+"""Stages release community-v2: Chinese, Korean, Uzbek, Indonesian and Bulgarian voices (2026-12-26), Ada in English,
+German and Kazakh (2026-12-28).
 
   python build_community2.py SOURCES [MODEL...]     # -> work/community-v2/, and its catalog patch beside it
 
-SOURCES holds each model as downloaded: zh-pocket/, ko-pocket/, uz-nano/, id/, bg-glas/, ada/ (model.onnx, model.json).
+SOURCES holds each model as downloaded: zh-pocket/, ko-pocket/, uz-nano/, id/, bg-glas/, ada/, de/, kk/ (model.onnx, model.json).
 The way of build_community.py. Chinese and Korean name a "reader": the app's hangulPinyin.c in place of eSpeak's IPA,
-their second value per token tone * 4 + place in the syllable. Bulgarian is a Paradee-like model (input_ids, voice, speed).
+their second value per token tone * 4 + place in the syllable; so does Kazakh, whose second value is the stress. Bulgarian is a Paradee-like model (input_ids, voice, speed).
 """
 import hashlib
 import json
@@ -31,9 +32,12 @@ UZ = {"æ": "a", "y": "i", "ɑ": "ɒ", "ɾ": "r", "ɫ": "l", "ʊ": "u", "ʋ": "v
       "ː": "", "ɔ": "ɒ", "ɵ": "o", "w": "v"}
 ID = {"ɛ": "e", "ɔ": "o", "ɪ": "i", "ʊ": "u", "ɐ": "a", "ɑ": "a", "ɹ": "r", "ɾ": "r", "ː": ""}
 BG = {"tʃ": "ʧ", "ts": "ʦ", "dʒ": "ʤ", "e": "ɛ", "ɐ": "a", "ə": "ɤ", "o": "ɔ", "ɲ": "nʲ", "ː": "", "ʎ": "lʲ", "ˌ": ""}
+DE = {"\u0303": ""}
+FALLBACK = {"tiny-voca-de": {"ʏ": "y", "ɑ": "a", "ɐ": "a", "ɹ": "r"}}  # sounds of eSpeak's German it has no token for
 LANG = {"zh_CN": ("简体中文", "Chinese", "China"), "ko_KR": ("한국어", "Korean", "South Korea"),
         "uz_UZ": ("Oʻzbekcha", "Uzbek", "Uzbekistan"), "id_ID": ("Bahasa Indonesia", "Indonesian", "Indonesia"),
-        "bg_BG": ("Български", "Bulgarian", "Bulgaria"), "en_US": ("English", "English", "United States")}
+        "bg_BG": ("Български", "Bulgarian", "Bulgaria"), "en_US": ("English", "English", "United States"),
+        "de_DE": ("Deutsch", "German", "Germany"), "kk_KZ": ("қазақша", "Kazakh", "Kazakhstan")}
 SYNTHETIC = " (trained on synthetic speech)"
 # model -> (folder, symbols or None for model.json's, eSpeak voice, source, licence, replace, reader, {voice: (index, name in the app)})
 MODELS = {
@@ -50,6 +54,11 @@ MODELS = {
     # One voice in four moods; "warm" read best (scratch/voice-eval, studio-en-2026-12-28)
     "ada-en": ("ada", None, "en-us", "abishek-aiml/ada-tts-english-4.5m (a voice designed with Qwen3-TTS)", "Apache-2.0",
                {"r": "ɹ"}, None, {"warm": (0, "en_US-tiny_voca_ada")}),
+    # Marks its sound as AI-made, inaudibly, inside the graph: that stays. Its emotions are not used
+    "tiny-voca-de": ("de", None, "de", "marselnenaj/tiny-voca-de" + SYNTHETIC, "Apache-2.0", DE, None,
+                     {"DE-M": (1, "de_DE-tiny_voca_m"), "DE-F": (0, "de_DE-tiny_voca_f")}),
+    "tiny-voca-kk": ("kk", None, "kk", "Smit-TV/tiny-voca-kazakh", "CC BY 4.0", {}, "kazakh",
+                     {"F": (0, "kk_KZ-tiny_voca_f"), "M": (1, "kk_KZ-tiny_voca_m")}),
 }
 # More voices of the English model that is hosted already (fast-v1): only a config each, graded with Ada.
 # Not "sm3" (story man) and "pf4" (promo woman): the model shouts them, over the top to the user's ear
@@ -62,10 +71,16 @@ pocket-voices-zh.onnx, pocket-voices-ko.onnx
 nano-uzbek.onnx               nano-uzbek-tts, https://huggingface.co/repli-ai/nano-uzbek-tts, Basyra Agent, Apache-2.0
 tiny-voca-id.onnx             tiny-voca-id, https://huggingface.co/kudaliar/tiny-voca-id, Apache-2.0
 ada-en.onnx                   ada-tts-english-4.5m, https://huggingface.co/abishek-aiml/ada-tts-english-4.5m, Apache-2.0
-                              (all five based on tiny-voca, https://github.com/n4ze3m/tiny-voca, Apache-2.0,
+tiny-voca-de.onnx             tiny-voca-de v0.2.0, https://github.com/marselnenaj/tiny-voca-de, Apache-2.0
+                              (all six based on tiny-voca, https://github.com/n4ze3m/tiny-voca, Apache-2.0,
                               https://www.apache.org/licenses/LICENSE-2.0)
 en_US-tiny_voca_<style>       configs for tiny-voca-en.onnx of release fast-v1: tiny-voca-english,
                               https://huggingface.co/oddadmix/tiny-voca-english, Apache-2.0
+tiny-voca-kk.onnx             Tiny Voca Kazakh by Smit-TV, https://huggingface.co/Smit-TV/tiny-voca-kazakh, CC BY 4.0
+                              (https://creativecommons.org/licenses/by/4.0/), trained on KazakhTTS2 by ISSAI,
+                              Nazarbayev University (Mussakhojayeva, Khassanov, Varol), CC BY 4.0,
+                              https://github.com/IS2AI/Kazakh_TTS, from tiny-voca-ru by yilbegan, Apache-2.0,
+                              https://github.com/yilbegan/tiny-voca-ru
 glas-bg.onnx                  bgmtts3-fast, https://huggingface.co/monydochev/bgmtts3-fast, by monydochev,
                               with parts by Sebastian Bodza, CC BY 4.0
                               (https://creativecommons.org/licenses/by/4.0/)
@@ -119,6 +134,19 @@ def bulgarian(src, dst):
     onnx.save(m, dst)
 
 
+def neutral(src, dst):
+    """The German model's emotions left at neutral: the app has no such input. Its big weights where quantize() looks."""
+    m = onnx.load(src)
+    m.graph.input.remove(next(i for i in m.graph.input if i.name == "style"))
+    m.graph.initializer.append(numpy_helper.from_array(np.array([0], np.int64), "style"))
+    for n in [n for n in m.graph.node if n.op_type == "Constant" and list(n.attribute[0].t.dims) == [576, 192]]:
+        t = n.attribute[0].t
+        t.name = n.output[0]
+        m.graph.initializer.append(t)
+        m.graph.node.remove(n)
+    onnx.save(m, dst)
+
+
 def english_styles(patch):
     """The configs of ENGLISH, from the first voice's."""
     with open(os.path.join(c1.HERE, "work/tinyvc-v1/en_US-tiny_voca_assistant_m-medium.onnx.json"), encoding="utf-8") as f:
@@ -152,11 +180,13 @@ def main(src, only):
         tiny = espeak != "bg"
         if not os.path.exists(dst):  # delete a file to build it again
             was = raw
-            if reader or not tiny:
-                (c1.vietnamese if reader else bulgarian)(raw, own)
+            change = {"pinyin": c1.vietnamese, "hangul": c1.vietnamese}.get(reader) or {"bg": bulgarian, "de": neutral}.get(espeak)
+            if change:
+                change(raw, own)
                 raw = own
             m = onnx.load(raw)  # they open with 0.1-0.5 s of silence
-            short_pause.shorten(m.graph, *(("durations", 4, 4) if tiny else ("dur", 5, 0, onnx.TensorProto.FLOAT)))
+            if espeak != "kk":  # which reads worse without them: 1.5 -> 9% character errors in short texts
+                short_pause.shorten(m.graph, *(("durations", 4, 4) if tiny else ("dur", 5, 0, onnx.TensorProto.FLOAT)))
             onnx.save(m, own)
             build_small.quantize(own, q if tiny else dst, matmul=True)
             if tiny:
@@ -179,7 +209,7 @@ def main(src, only):
                    "hop_length": 256, "inference": {"noise_scale": 0.667, "length_scale": 1.0, "noise_w": 0.8}}
             told = {"source": source.split(" (")[0], "voice": voice, "replace": replace}
             cfg["tiny_voca" if tiny else "paradee"] = {
-                **told, **({"fallback": {}, "stress": True} if tiny else {}), **({"reader": reader} if reader else {})}
+                **told, **({"fallback": FALLBACK.get(model, {}), "stress": True} if tiny else {}), **({"reader": reader} if reader else {})}
             with open(os.path.join(OUT, key + ".onnx.json"), "w", encoding="utf-8", newline="\n") as f:
                 json.dump(cfg, f, ensure_ascii=False, indent=1)
                 f.write("\n")
