@@ -259,6 +259,14 @@ def configs(tv_config, out_dir):
 OPS_CONFIG = os.path.dirname(os.path.abspath(__file__)) + "/../../espeak-ng/android/tools/ort-voices/voices_ops.config"
 
 
+def same_operator(op, one, other):
+    """Whether the operator is defined alike in two opsets."""
+    try:
+        return onnx.defs.get_schema(op, one).since_version == onnx.defs.get_schema(op, other).since_version
+    except onnx.defs.SchemaError:
+        return False  # not an operator yet in the older one
+
+
 def check_ops(path, ops_config=OPS_CONFIG):
     import os
     import onnxruntime as ort
@@ -280,9 +288,11 @@ def check_ops(path, ops_config=OPS_CONFIG):
         for n in m.graph.node:
             dom = n.domain or "ai.onnx"
             if dom == "ai.onnx":
-                # keyed by the model's opset, as ONNX Runtime's create_reduced_build_config.py
-                # writes the list (and the reduced build matches kernels covering it)
-                if (dom, opset[dom], n.op_type) not in have:
+                # A kernel covers every opset its operator did not change in: listed at 13, ReduceMax is there at 17.
+                # (LayerNormalization's simpler form, which the runtime itself makes, has one kernel for all opsets)
+                v = 1 if n.op_type == "SimplifiedLayerNormalization" else opset[dom]
+                if (dom, v, n.op_type) not in have and not any(
+                        h[2] == n.op_type and h[0] == dom and same_operator(n.op_type, h[1], v) for h in have):
                     miss.add(f"{n.op_type}(opset {opset[dom]})")
             elif dom == "com.microsoft.nchwc":
                 continue  # x86-only layouts: the phone's optimizer never makes them

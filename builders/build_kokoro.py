@@ -47,24 +47,24 @@ def dump(path, value, indent):
         f.write("\n")
 
 
-def main():
-    model, packs, out, release = sys.argv[1:5]
+def build(prefix, model, model_name, source, ids, voices, out, release, tree=None):
+    """The files and catalog entries of a model with Kitten's inputs.
+
+    voices: (language in LANGS, name here, name at the source, its 510 x 256 style table).
+    """
     os.makedirs(out, exist_ok=True)
-    with open(VOCAB, encoding="utf-8") as f:
-        ids = {k: [v] for k, v in json.load(f).items()}
-    ids.update({"_": [0], "^": [0], "$": [0]})
-    shutil.copyfile(model, os.path.join(out, MODEL))
-    model = info(os.path.join(out, MODEL))
+    ids = {**{k: [v] for k, v in ids.items()}, "_": [0], "^": [0], "$": [0]}
+    shutil.copyfile(model, os.path.join(out, model_name))
+    model = info(os.path.join(out, model_name))
     catalog = {}
-    for code, voice in VOICES:
+    for code, voice, theirs, table in voices:
         spec = LANGS[code]
-        name = "kokoro_" + voice.split("_")[1]
+        name = f"{prefix}_{voice}"
         key = f"{spec['language']['code']}-{name}-medium"
-        table = np.fromfile(os.path.join(packs, voice + ".bin"), "<f4").reshape(510, 256)
         style = os.path.join(out, key + ".style.bin")
         np.concatenate([table[:1], table[:1], table[:-2]]).astype("<f4").tofile(style)
         pack = info(style)
-        kitten = {"source": SOURCE, "voice": voice, "rows": 510, "dim": 256,
+        kitten = {"source": source, "voice": theirs, "rows": 510, "dim": 256,
                   "replace": dict(sorted(spec["replace"].items(), key=lambda kv: -len(kv[0]))),
                   "files": {"style.bin": {"path": f"{release}/{key}.style.bin", **pack}}}
         config = os.path.join(out, key + ".onnx.json")
@@ -75,13 +75,13 @@ def main():
             "inference": {"noise_scale": 0.667, "length_scale": 1.0, "noise_w": 0.8}, "kitten": kitten}, 1)
         catalog[key] = {
             "key": key, "name": name, "language": spec["language"], "quality": "medium", "num_speakers": 1,
-            "base_url": BASE, "source": SOURCE, "license": "Apache-2.0",
-            "files": {f"{release}/{MODEL}": model, f"{release}/{key}.onnx.json": info(config)},
+            "base_url": BASE, "source": source, "license": "Apache-2.0",
+            "files": {f"{release}/{model_name}": model, f"{release}/{key}.onnx.json": info(config)},
             "extra_files": {"style.bin": pack}}
     dump(os.path.join(out, "catalog_entries.json"), catalog, 1)
     print(len(catalog), "voices:", *catalog)
-    if len(sys.argv) > 5:
-        piper = os.path.join(sys.argv[5], "android", "assets", "piper")
+    if tree:
+        piper = os.path.join(tree, "android", "assets", "piper")
         for name, indent in (("extra_voices.json", 2), ("kept_voices.json", 1)):
             path = os.path.join(piper, name)
             with open(path, encoding="utf-8") as f:
@@ -94,6 +94,15 @@ def main():
                     if key not in kept:
                         kept.append(key)
             dump(path, data, indent)
+
+
+def main():
+    model, packs, out, release = sys.argv[1:5]
+    with open(VOCAB, encoding="utf-8") as f:
+        ids = json.load(f)
+    voices = [(code, voice.split("_")[1], voice,
+               np.fromfile(os.path.join(packs, voice + ".bin"), "<f4").reshape(510, 256)) for code, voice in VOICES]
+    build("kokoro", model, MODEL, SOURCE, ids, voices, out, release, *sys.argv[5:6])
 
 
 if __name__ == "__main__":
