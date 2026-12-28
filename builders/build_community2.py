@@ -74,6 +74,7 @@ ada-en.onnx                   ada-tts-english-4.5m, https://huggingface.co/abish
 tiny-voca-de.onnx             tiny-voca-de v0.2.0, https://github.com/marselnenaj/tiny-voca-de, Apache-2.0
                               (all six based on tiny-voca, https://github.com/n4ze3m/tiny-voca, Apache-2.0,
                               https://www.apache.org/licenses/LICENSE-2.0)
+tiny-voca-f2-m2.onnx          tiny-voca, https://github.com/n4ze3m/tiny-voca, Muhammed Nazeem, Apache-2.0
 en_US-tiny_voca_<style>       configs for tiny-voca-en.onnx of release fast-v1: tiny-voca-english,
                               https://huggingface.co/oddadmix/tiny-voca-english, Apache-2.0
 tiny-voca-kk.onnx             Tiny Voca Kazakh by Smit-TV, https://huggingface.co/Smit-TV/tiny-voca-kazakh, CC BY 4.0
@@ -167,6 +168,25 @@ def english_styles(patch):
                                 f"{RELEASE}/{key}.onnx.json": c1.entry(key + ".onnx.json")}}
 
 
+def first_voices(patch):
+    """F2 and M2, the first tiny-voca voices: the one model still stored in full, now INT8 like the rest (19.7 -> 6.4 MB)."""
+    model, configs = "tiny-voca-f2-m2.onnx", os.path.join(c1.HERE, "work/tinyvoca-v1")
+    dst = os.path.join(OUT, model)
+    if not os.path.exists(dst):
+        build_small.quantize(os.path.join(c1.HERE, "work/fast-v1/tiny-voca.onnx"), dst, matmul=True)
+        build_tinyvoca.check_ops(dst, c1.OPS)
+    for voice in ("f2", "m2"):
+        name = "tiny_voca_" + voice
+        key = f"en_US-{name}-medium"
+        with open(os.path.join(configs, key + ".onnx.json"), "rb") as f:
+            raw = f.read()
+        patch[key] = {"key": key, "name": name, "language": json.loads(raw)["language"], "quality": "medium", "num_speakers": 1,
+                      "base_url": c1.URL, "source": "n4ze3m/tiny-voca" + SYNTHETIC.replace("synthetic", "Qwen3-TTS"),
+                      "license": "Apache-2.0",
+                      "files": {f"{RELEASE}/{model}": c1.entry(model), f"tinyvoca-v1/{key}.onnx.json":
+                                {"size_bytes": len(raw), "md5_digest": hashlib.md5(raw).hexdigest()}}}
+
+
 def main(src, only):
     os.makedirs(OUT, exist_ok=True)
     patch = {}
@@ -217,6 +237,7 @@ def main(src, only):
                           "base_url": c1.URL, "source": source, "license": licence,
                           "files": {f"{RELEASE}/{n}": c1.entry(n) for n in (model + ".onnx", key + ".onnx.json")}}
     english_styles(patch)
+    first_voices(patch)
     path = OUT + "-catalog_patch.json"
     if only and os.path.exists(path):
         with open(path, encoding="utf-8") as f:
