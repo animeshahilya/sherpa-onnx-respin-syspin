@@ -1,6 +1,6 @@
 # All voices
 
-239 offline voices in 69 languages, for the eSpeak NG Advanced Android app and NVDA add-on. Made by `builders/build_site.py`; do not edit.
+272 offline voices in 69 languages, for the eSpeak NG Advanced Android app and NVDA add-on. Made by `builders/build_site.py`; do not edit.
 
 ## Afrikaans
 
@@ -67,10 +67,13 @@
 | Mainao, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
 | Sansuma, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
 
-## Bulgarian (български)
+## Bulgarian (Български)
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
+| Glas, man 1, Bulgaria | Piper | monydochev/bgmtts3-fast | CC BY 4.0 |
+| Glas, man 2, Bulgaria | Piper | monydochev/bgmtts3-fast | CC BY 4.0 |
+| Glas, woman 1, Bulgaria | Piper | monydochev/bgmtts3-fast | CC BY 4.0 |
 | Dimitar, Bulgaria | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
 
 ## Catalan (Català)
@@ -97,6 +100,8 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
+| Woman, China | Pocket | datmt24/pocket-voices (trained on synthetic speech) | Apache-2.0 |
+| Man, China | Pocket | datmt24/pocket-voices (trained on synthetic speech) | Apache-2.0 |
 | Huayan, China | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
 
 ## Czech (Čeština)
@@ -131,9 +136,24 @@
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
 | Assistant, man, United States | tiny-voca | oddadmix/tiny-voca-english (trained on synthetic speech) | Apache-2.0 |
+| Assistant, woman, United States | tiny-voca | oddadmix/tiny-voca-english (trained on synthetic speech) | Apache-2.0 |
+| Kale earl jazz, United States | Kitten | KaleComputer/kale-tts-1-tiny | Apache-2.0 |
+| Promo, man, United States | tiny-voca | oddadmix/tiny-voca-english (trained on synthetic speech) | Apache-2.0 |
+| Kale frankie detective, United States | Kitten | KaleComputer/kale-tts-1-tiny | Apache-2.0 |
+| Kale magnus trailer, United States | Kitten | KaleComputer/kale-tts-1-tiny | Apache-2.0 |
+| Kale darlene rough, United States | Kitten | KaleComputer/kale-tts-1-tiny | Apache-2.0 |
+| Kale owen host, United States | Kitten | KaleComputer/kale-tts-1-tiny | Apache-2.0 |
+| Kale toby playful, United States | Kitten | KaleComputer/kale-tts-1-tiny | Apache-2.0 |
+| Ada, United States | Piper | abishek-aiml/ada-tts-english-4.5m (a voice designed with Qwen3-TTS) | Apache-2.0 |
 | Story, woman, United States | tiny-voca | oddadmix/tiny-voca-english (trained on synthetic speech) | Apache-2.0 |
 | Vincent, United States | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Kale simone deep, United States | Kitten | KaleComputer/kale-tts-1-tiny | Apache-2.0 |
 | Alba, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (Alba MacKenna) |
+| News, woman, United States | tiny-voca | oddadmix/tiny-voca-english (trained on synthetic speech) | Apache-2.0 |
+| News, man, United States | tiny-voca | oddadmix/tiny-voca-english (trained on synthetic speech) | Apache-2.0 |
+| Kale kenzie lively, United States | Kitten | KaleComputer/kale-tts-1-tiny | Apache-2.0 |
+| Kale amy news, Great Britain | Kitten | KaleComputer/kale-tts-1-tiny | Apache-2.0 |
+| Kale jack news, Great Britain | Kitten | KaleComputer/kale-tts-1-tiny | Apache-2.0 |
 | Max, United States | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
 | Grace, United States | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
 | Martha, United States | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
@@ -219,10 +239,15 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
+| Man 2, Germany | Piper | SebastianBodza/Kartoffel-TinyVoca-Piko (trained on synthetic speech) | CC BY 4.0 |
+| Woman 2, Germany | Piper | SebastianBodza/Kartoffel-TinyVoca-Piko (trained on synthetic speech) | CC BY 4.0 |
+| Man 3, Germany | Piper | SebastianBodza/Kartoffel-TinyVoca-Piko (trained on synthetic speech) | CC BY 4.0 |
 | Lukas, Germany | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
 | Mia, Germany | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
 | Paul, Germany | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Man, Germany | tiny-voca | marselnenaj/tiny-voca-de (trained on synthetic speech) | Apache-2.0 |
 | Anna, Germany | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
+| Woman, Germany | tiny-voca | marselnenaj/tiny-voca-de (trained on synthetic speech) | Apache-2.0 |
 | Thorsten, Germany | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
 | Thorsten scratch, Germany | Piper | Thorsten-Voice/Piper-Scratch (INT8: animeshahilya) | CC0 |
 | Thorsten emotional, Germany | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
@@ -276,6 +301,8 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
+| Man, Indonesia | tiny-voca | kudaliar/tiny-voca-id | Apache-2.0 |
+| Woman, Indonesia | tiny-voca | kudaliar/tiny-voca-id | Apache-2.0 |
 | News tts, Indonesia | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
 
 ## Italian (Italiano)
@@ -312,12 +339,16 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
+| Woman, Kazakhstan | tiny-voca | Smit-TV/tiny-voca-kazakh | CC BY 4.0 |
+| Man, Kazakhstan | tiny-voca | Smit-TV/tiny-voca-kazakh | CC BY 4.0 |
 | Issai, Kazakhstan | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-4.0 |
 
 ## Korean (한국어)
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
+| Man, South Korea | Pocket | datmt24/pocket-voices (trained on synthetic speech) | Apache-2.0 |
+| Woman, South Korea | Pocket | datmt24/pocket-voices (trained on synthetic speech) | Apache-2.0 |
 | Kss, South Korea | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
 
 ## Kurdish (Kurmancî)
@@ -568,6 +599,8 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
+| Nilufar, Uzbekistan | Piper | repli-ai/nano-uzbek-tts | Apache-2.0 |
+| Bekzod, Uzbekistan | Piper | repli-ai/nano-uzbek-tts | Apache-2.0 |
 | Cv30fd02, Uzbekistan | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0-1.0 |
 
 ## Vietnamese (Tiếng Việt)

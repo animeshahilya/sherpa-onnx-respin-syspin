@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Adds staged voices to the app's bundled catalog (extra_voices.json) and ranking (kept_voices.json).
 
-  python add_catalog.py <espeak-ng checkout> tinyvanya|ckb|community2|studio
+  python add_catalog.py <espeak-ng checkout> tinyvanya|ckb|community2|studio|kartoffel
 
 Sizes and MD5s are read from the staged release folder, so the catalog pins exactly the bytes
 that get uploaded. An existing entry is replaced in place; kept_voices gets the language's new
@@ -64,6 +64,12 @@ SETS = {
                         "de_DE-tiny_voca_m-medium", "de_DE-kitten_anna-medium", "de_DE-tiny_voca_f-medium",
                         "de_DE-thorsten-high", "de_DE-thorsten_scratch-medium"],
                  "kk": ["kk_KZ-tiny_voca_f-medium", "kk_KZ-tiny_voca_m-medium", "kk_KZ-issai-high"]},
+    },
+    # build_kartoffel.py: 6.6, 7.5 and 6.5 wrong characters in 100, Kitten Mia 10.0 in the same run
+    # (scratch/voice-eval, tiny-voca-2026-12-29/results.md)
+    "kartoffel": {
+        "patch": ["work/community-v3-catalog_patch.json"],
+        "first": {"de": ["de_DE-tiny_voca_m2-medium", "de_DE-tiny_voca_f2-medium", "de_DE-tiny_voca_m3-medium"]},
     },
 }
 
