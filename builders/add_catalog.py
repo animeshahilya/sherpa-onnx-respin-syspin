@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Adds staged voices to the app's bundled catalog (extra_voices.json) and ranking (kept_voices.json).
 
-  python add_catalog.py <espeak-ng checkout> tinyvanya|ckb|community2|studio|kartoffel
+  python add_catalog.py <espeak-ng checkout> tinyvanya|ckb|community2|studio|kartoffel|ninada
 
 Sizes and MD5s are read from the staged release folder, so the catalog pins exactly the bytes
 that get uploaded. An existing entry is replaced in place; kept_voices gets the language's new
@@ -71,6 +71,30 @@ SETS = {
         "patch": ["work/community-v3-catalog_patch.json"],
         "first": {"de": ["de_DE-tiny_voca_m2-medium", "de_DE-tiny_voca_f2-medium", "de_DE-tiny_voca_m3-medium"]},
     },
+    # build_ninada.py, wrong characters in 100 beside the voices there were (scratch/voice-eval ind30_grade.py, IndicConformer):
+    # Odia 8.7 and 9.4 (Ananya 18.9), Sanskrit 5.1 (Vedant 4.5), Punjabi 7.0 (Harpreet 7.8, Simran 9.5),
+    # Gujarati 14.7 (Google 11.5, Jay 17.9); the user heard them, 2026-12-30
+    "ninada": {
+        "release": "ninada-v1", "dir": "work/ninada-v1",
+        "voices": [(f"{l}_IN-ninada_{g}-medium", f"ninada_{g}", None, f"{l}_IN-ninada_{g}-medium.onnx")
+                   for l, g in (("or", "m"), ("or", "f"), ("sa", "f"), ("gu", "m"), ("pa", "m"))],
+        "source": "gnumanth/ninada (trained on AI4Bharat Rasa)",
+        "license": "CC BY 4.0",
+        "kept": {"or": ["or_IN-ninada_m-medium", "or_IN-ninada_f-medium", "or_IN-ananya-medium"],
+                 "sa": ["sa_IN-vedant-medium", "sa_IN-ninada_f-medium"],
+                 "pa": ["pa_IN-tiny_voca_indic-medium", "pa_IN-ninada_m-medium", "pa_IN-harpreet-medium", "pa_IN-simran-medium"],
+                 "gu": ["gu_IN-tiny_voca_indic-medium", "gu_IN-nita-medium", "gu_IN-google-medium", "gu_IN-ninada_m-medium",
+                        "gu_IN-jay-medium"]},
+    },
+    # Three more languages of the Indic tiny-voca model the app has (configs only), build_tinyindic.py: Odia 5.2 wrong
+    # characters in 100 (Ninada 8.9 and 9.6), Manipuri 3.8, Sindhi 10.7 by its consonants; the user heard them, 2026-12-30
+    "tinyindic2": {
+        "release": "tinyindic-v2", "dir": "work/tinyindic-v2",
+        "voices": [(f"{l}_IN-tiny_voca_indic-medium", "tiny_voca_indic", None, "fast-v1/tiny-voca-indic.onnx") for l in ("or", "sd", "mni")],
+        "source": "RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa)",
+        "license": "CC-BY-4.0",
+        "first": {l: [f"{l}_IN-tiny_voca_indic-medium"] for l in ("or", "sd", "mni")},
+    },
 }
 
 
@@ -97,11 +121,11 @@ def main(checkout, name):
         cfg = json.load(open(os.path.join(d, cfg_name), encoding="utf-8"))
         extra[key] = {"key": key, "name": short, "language": lang or cfg["language"], "quality": "medium",
                       "num_speakers": 1, "base_url": RELEASES, "source": s["source"], "license": s["license"],
-                      "files": {f"{s['release']}/{model}": info(os.path.join(d, model)),
+                      "files": {(model if "/" in model else f"{s['release']}/{model}"): info(os.path.join(BASE, "work", model) if "/" in model else os.path.join(d, model)),
                                 f"{s['release']}/{cfg_name}": info(os.path.join(d, cfg_name))}}
     for lang, first in s.get("first", {}).items():
-        assert all(k in extra or k in kept[lang] for k in first), lang
-        kept[lang] = first + [k for k in kept[lang] if k not in first]
+        assert all(k in extra or k in kept.get(lang, []) for k in first), lang
+        kept[lang] = first + [k for k in kept.get(lang, []) if k not in first]
     for lang, order in s.get("kept", {}).items():
         missing = [k for k in kept.get(lang, []) if k not in order]
         assert not missing, f"{lang}: the new order drops {missing}"

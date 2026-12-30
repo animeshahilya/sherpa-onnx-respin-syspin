@@ -1,6 +1,6 @@
 # All voices
 
-272 offline voices in 69 languages, for the eSpeak NG Advanced Android app and NVDA add-on. Made by `builders/build_site.py`; do not edit.
+280 offline voices in 71 languages, for the eSpeak NG Advanced Android app and NVDA add-on. Made by `builders/build_site.py`; do not edit.
 
 ## Afrikaans
 
@@ -268,6 +268,7 @@
 | Indic, India | tiny-voca | RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa) | CC-BY-4.0 |
 | Nita, India | Piper | IhorShevchuk/piper-voice-gu-nita (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
 | Google, India | Piper | OpenSLR 78 (Google) | CC-BY-SA-4.0 |
+| Ninada, man, India | Rasa | gnumanth/ninada (trained on AI4Bharat Rasa) | CC BY 4.0 |
 | Jay, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
 | Hetal, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
 
@@ -399,6 +400,12 @@
 | Arjun, India | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
 | Meera, India | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
 
+## Manipuri (ꯃꯤꯇꯩꯂꯣꯟ)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Indic, India | tiny-voca | RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa) | CC-BY-4.0 |
+
 ## Marathi (मराठी)
 
 | Voice | Family | Made by | Licence |
@@ -424,6 +431,9 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
+| Indic, India | tiny-voca | RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa) | CC-BY-4.0 |
+| Ninada, man, India | Rasa | gnumanth/ninada (trained on AI4Bharat Rasa) | CC BY 4.0 |
+| Ninada, woman, India | Rasa | gnumanth/ninada (trained on AI4Bharat Rasa) | CC BY 4.0 |
 | Ananya, India | Piper | IhorShevchuk/piper-voice-or-ananya (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
 
 ## Polish (Polski)
@@ -455,8 +465,9 @@
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
 | Indic, India | tiny-voca | RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa) | CC-BY-4.0 |
-| Simran, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+| Ninada, man, India | Rasa | gnumanth/ninada (trained on AI4Bharat Rasa) | CC BY 4.0 |
 | Harpreet, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+| Simran, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
 
 ## Romanian (Română)
 
@@ -482,12 +493,19 @@
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
 | Vedant, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
+| Ninada, woman, India | Rasa | gnumanth/ninada (trained on AI4Bharat Rasa) | CC BY 4.0 |
 
 ## Serbian (srpski)
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
 | Serbski institut, Serbia | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
+
+## Sindhi (سنڌي)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Indic, India | tiny-voca | RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa) | CC-BY-4.0 |
 
 ## Sinhala (සිංහල)
 

@@ -40,7 +40,13 @@ LANGUAGE = {
     "kn": ("kn_IN", "ಕನ್ನಡ", "Kannada"), "te": ("te_IN", "తెలుగు", "Telugu"), "ml": ("ml_IN", "മലയാളം", "Malayalam"),
     "pa": ("pa_IN", "ਪੰਜਾਬੀ", "Punjabi"), "mr": ("mr_IN", "मराठी", "Marathi"), "gu": ("gu_IN", "ગુજરાતી", "Gujarati"),
     "or": ("or_IN", "ଓଡ଼ିଆ", "Odia"), "sa": ("sa_IN", "संस्कृतम्", "Sanskrit"), "ur": ("ur_PK", "اردو", "Urdu"),
+    "sd": ("sd_IN", "سنڌي", "Sindhi"), "mni": ("mni_IN", "ꯃꯤꯇꯩꯂꯣꯟ", "Manipuri"),
 }
+# Manipuri's six vowels in the phones the model learnt it with (Hindi's reading of the same vowel signs)
+VOWELS = {"mni": {"canon": {"a": "aː", "e": "eː", "o": "oː"},
+                  "split": {"əɪ": ["ɛː"], "əʊ": ["ɔː"], "aɪ": ["aː", "ɪ"], "aʊ": ["aː", "ʊ"]}},
+          # Sindhi: eSpeak shortens a final long vowel, and says [r]
+          "sd": {"canon": {"i": "iː", "u": "uː", "r": "ɾ", "a": "ə", "ʌ": "ə", "e": "eː", "o": "oː", "ɛ": "ɛː", "ɔ": "ɔː"}, "split": {}}}
 ESPEAK = {"sa": "hi"}   # no Sanskrit eSpeak voice: Hindi's rules, as the model's own front end
 MARKS = "ʰʱːˑʲʼ"         # plus combining marks U+0300..036F: attach to the phone before them
 
@@ -174,8 +180,10 @@ def frontend(f, lang):
     """The model's eSpeak front end as data: the tables TinyIndic.java reads."""
     join = sorted({"tʃ", "dʒ", "ts", "dz"} | set(f.INDIC_SPLIT) | set(f.ENGLISH_SPLIT)
                   | {k for k in f.ENGLISH_CANON if len(k) > 1}, key=len, reverse=True)
-    return {"language": f.LANG_TO_ID[lang], "first_phone": len(f.SPECIALS) + len(f.PUNCTUATION), "join": join, "canon": f.INDIC_CANON,
-            "split": {k: list(v) for k, v in f.INDIC_SPLIT.items()}, "map": f.PHONE_MAP,
+    own = VOWELS.get(lang, {"canon": {}, "split": {}})
+    join = sorted(join + [k for k in own["split"] if k not in join], key=len, reverse=True)
+    return {"language": f.LANG_TO_ID[lang], "first_phone": len(f.SPECIALS) + len(f.PUNCTUATION), "join": join, "canon": {**f.INDIC_CANON, **own["canon"]},
+            "split": {**{k: list(v) for k, v in f.INDIC_SPLIT.items()}, **own["split"]}, "map": f.PHONE_MAP,
             "fix": f.LANG_FIX.get(lang, {})}
 
 
@@ -226,6 +234,7 @@ def tokenize(ipa, cfg, f):
     """TinyIndic.ids as (ids, nasal): a chunk's eSpeak IPA -> the model's phones. Punctuation
     eSpeak leaves at a word's end is kept as the model's mark; the chunk closes with one."""
     ind = cfg["tiny_voca"]["indic"]
+    f.INDIC_CANON, f.INDIC_SPLIT = ind["canon"], {k: tuple(v) for k, v in ind["split"].items()}   # Manipuri and Sindhi have their own
     sym_ids = {k: v[0] for k, v in cfg["phoneme_id_map"].items()}
     fix = ind["fix"]
     sym, nas = ["^"], [0]
@@ -247,6 +256,16 @@ def tokenize(ipa, cfg, f):
     return [sym_ids[s] for s in sym], nas
 
 
+def configs(repo, langs, out):
+    f = fe(repo)
+    os.makedirs(out, exist_ok=True)
+    for lang in langs:
+        with open(os.path.join(out, key(lang) + ".onnx.json"), "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(config(f, lang), fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
+        print("config", key(lang))
+
+
 def main(src, repo, langs):
     f = fe(repo)
     os.makedirs(OUT, exist_ok=True)
@@ -258,12 +277,11 @@ def main(src, repo, langs):
     os.remove(rewritten)
     build_tinyvoca.check_ops(out)
     print(f"{MODEL}: {os.path.getsize(src) // 1024} -> {os.path.getsize(out) // 1024} KB")
-    for lang in langs:
-        with open(os.path.join(OUT, key(lang) + ".onnx.json"), "w", encoding="utf-8", newline="\n") as fh:
-            json.dump(config(f, lang), fh, ensure_ascii=False, indent=2)
-            fh.write("\n")
-        print("config", key(lang))
+    configs(repo, langs, OUT)
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--configs":   # languages added to the released model: REPO [langs] -> work/tinyindic-v2/
+        configs(sys.argv[2], sys.argv[3:] or ["or", "sd", "mni"], OUT.replace("tinyindic-v1", "tinyindic-v2"))
+        sys.exit()
     main(sys.argv[1], sys.argv[2], sys.argv[3:] or ["hi", "te", "ta", "kn", "ml", "gu", "mr", "pa"])

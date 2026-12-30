@@ -39,11 +39,12 @@ LOCAL = {"syspin-v2": BASE / "work/syspin-v2", "rasa-v2": BASE / "work/rasa-v2",
          "int8-v6": BASE / "work/int8-v6",
          "int8-v7": BASE / "work/int8-v7", "int8-v8": BASE / "work/int8-v8",
          "paradee-v1": BASE / "work/paradee-v1",
-         "tinyindic-v1": BASE / "work/tinyindic-v1",
+         "tinyindic-v1": BASE / "work/tinyindic-v1", "tinyindic-v2": BASE / "work/tinyindic-v2",
          "tinyvanya-v1": BASE / "work/tinyvanya-v1", "ckb-v1": BASE / "work/ckb-v1",
          "emma-v1": BASE / "work/emma-v1", "fast-v1": BASE / "work/fast-v1",
          "community-v1": BASE / "work/community-v1", "kitten-v3": BASE / "work/kitten-v3",
-         "kitten-v4": BASE / "work/kitten-v4", "community-v2": BASE / "work/community-v2"}
+         "kitten-v4": BASE / "work/kitten-v4", "community-v2": BASE / "work/community-v2",
+         "ninada-v1": BASE / "work/ninada-v1"}
 # RL10x/tiny-voca-indic-30m checkout (its front end, text_m22), for the Indic voices
 INDIC_REPO = os.environ.get("TINY_INDIC_REPO", "C:/tmp/rl10x-indic-87dac47")
 # Mirrors PiperVoiceConfig.HISSY and PiperAudio (TrebleCut, quiet start).
@@ -106,7 +107,8 @@ def japanese(app, dictionary, text):
 
 def ids(cfg, text, is_text):
     m = cfg["phoneme_id_map"]
-    out = list(m["^"]) + (list(m["_"]) if not is_text else [])
+    # Ninada has no start and end marks: like the others' PAD, a blank comes first
+    out = list(m.get("^", [])) + (list(m["_"]) if not is_text or "^" not in m else [])
     if is_text:
         chars = []
         fold = str.maketrans(cfg.get("text_fold") or {})  # PiperPhonemes.textTokens
@@ -117,7 +119,7 @@ def ids(cfg, text, is_text):
     for ch in chars:
         if ch in m:
             out += m[ch] + m["_"]
-    return out + m["$"]
+    return out + m.get("$", [])
 
 
 def dehiss(y, sr):
