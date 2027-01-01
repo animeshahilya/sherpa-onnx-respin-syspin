@@ -59,7 +59,8 @@ TEXT = {"ar_JO-clartts-medium": "هٰذِهِ عَيِّنَةٌ مِنَ الن
 
 def sample_text(app, family, native):
     """The app's R.string.sample_text for the language, as SpeechSynthesis.getSampleText fills it."""
-    for d in (f"values-{family}", f"values-b+{family}", "values"):
+    old = {"he": "iw", "id": "in"}.get(family, family)  # Android's names
+    for d in (f"values-{old}", f"values-b+{family}", "values"):
         f = app / "res" / d / "strings.xml"
         if f.is_file():
             m = re.search(r'name="sample_text"[^>]*>([^<]*)<', f.read_text(encoding="utf-8"))

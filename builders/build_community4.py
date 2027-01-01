@@ -200,7 +200,7 @@ MODELS = {
         src="fi-tinyvoca-neural", locale="fi_FI", espeak="fi",
         source="Zokker1/tiny-voca-fi-v4", license="Apache-2.0",
         replace=FI_REPLACE, fallback=FI_FALLBACK, stress=True,
-        voices=[("F2", "tiny_voca_f"), ("M2", "tiny_voca_m")],
+        voices=[("M2", "tiny_voca_m")],  # F2 is hoarse, in the maker's file too
     ),
     # Spanish
     "es-minivoz": dict(

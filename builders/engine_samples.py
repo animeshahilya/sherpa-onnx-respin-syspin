@@ -39,6 +39,10 @@ def main(tree, runtime, folder, keys):
                 name = next(p for p in entry["files"] if p.endswith(".onnx"))
                 tag, _, name = name.rpartition("/")
                 return str(LOCAL.get(tag, BASE / "work" / tag) / name)
+            for shared in entry.get("extra_files", ()):
+                tag, _, file = shared.rpartition("/")
+                if file == name:
+                    return str(LOCAL.get(tag, BASE / "work" / tag) / name)
             path = BASE / "work" / folder / f"{key}.{name}"
             return str(path) if path.is_file() else None
 

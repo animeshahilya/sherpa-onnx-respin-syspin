@@ -21,10 +21,12 @@ WORK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "work")
 ASSETS = "android/assets/piper/"
 
 
-def github(path):
-	out = subprocess.run(["gh", "api", "--paginate", "--jq", ".[] | [.id, .tag_name // .name, .size // 0, .digest // \"\"] | @tsv", path],
+def released():
+	"""{release/file: (size, sha256)} of everything online. GitHub lists a release with its files: no request for each."""
+	out = subprocess.run(["gh", "api", "--paginate", "--jq",
+		".[] | .tag_name as $tag | .assets[] | [$tag + \"/\" + .name, .size, .digest // \"\"] | @tsv", REPO + "?per_page=30"],
 		capture_output=True, text=True, encoding="utf-8", check=True).stdout
-	return [line.split("\t") for line in out.splitlines()]
+	return {path: (int(size), sha.removeprefix("sha256:")) for path, size, sha in (line.split("\t") for line in out.splitlines())}
 
 
 def digest(path, kind):
@@ -38,11 +40,11 @@ def read_config(path, md5):
 		with open(os.path.join(WORK, path), "rb") as f:
 			return f.read()
 
-	def released():
+	def online():
 		with urllib.request.urlopen(DOWNLOADS + path, timeout=30) as f:
 			return f.read()
 
-	for read in (local, released):
+	for read in (local, online):
 		with contextlib.suppress(OSError):
 			data = read()
 			if hashlib.md5(data).hexdigest() == md5:
@@ -81,11 +83,7 @@ def main():
 				continue
 			for where, size, md5 in companions(json.loads(data)):
 				wanted[where] = (size, md5)
-	online = {}
-	for number, tag, _size, _digest in github(REPO + "?per_page=100"):
-		if any(p.startswith(tag + "/") for p in wanted):
-			for _id, name, size, sha in github(f"{REPO}/{number}/assets?per_page=100"):
-				online[f"{tag}/{name}"] = (int(size), sha.removeprefix("sha256:"))
+	online = released()
 	waiting = []
 	for path, (size, md5) in sorted(wanted.items()):
 		local = os.path.join(WORK, path)
