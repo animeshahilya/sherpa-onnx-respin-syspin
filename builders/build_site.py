@@ -24,7 +24,7 @@ FAMILIES = [("syspin", "SYSPIN"), ("paradee", "Paradee"), ("tiny-voca", "tiny-vo
 
 
 def family(v):
-    text = (v.get("source", "") + " " + " ".join(v["files"])).lower()
+    text = (v.get("source", "") + " " + " ".join(v["files"])).lower().replace("_", "-")
     return next((name for word, name in FAMILIES if word in text), "Piper")
 
 

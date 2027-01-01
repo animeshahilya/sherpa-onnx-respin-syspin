@@ -1,6 +1,6 @@
 # All voices
 
-280 offline voices in 71 languages, for the eSpeak NG Advanced Android app and NVDA add-on. Made by `builders/build_site.py`; do not edit.
+312 offline voices in 73 languages, for the eSpeak NG Advanced Android app and NVDA add-on. Made by `builders/build_site.py`; do not edit.
 
 ## Afrikaans
 
@@ -45,10 +45,19 @@
 | Maider, Spain | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-4.0 |
 | Antton, Spain | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-4.0 |
 
+## Belarusian (Беларуская)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Man, Belarus | tiny-voca | archivartaunik/SmallBE_TTS | MIT |
+| Woman, Belarus | tiny-voca | archivartaunik/SmallBE_TTS | MIT |
+
 ## Bengali (বাংলা)
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
+| Swara, man, India | tiny-voca | Xeven7/tiny-swara | Apache-2.0 |
+| Swara, woman, India | tiny-voca | Xeven7/tiny-swara | Apache-2.0 |
 | Indic, India | tiny-voca | RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa) | CC-BY-4.0 |
 | Anirban, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
 | Tithi, India | Rasa | AI4Bharat Rasa | CC-BY-4.0 |
@@ -100,8 +109,8 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
-| Woman, China | Pocket | datmt24/pocket-voices (trained on synthetic speech) | Apache-2.0 |
-| Man, China | Pocket | datmt24/pocket-voices (trained on synthetic speech) | Apache-2.0 |
+| Woman, China | tiny-voca | datmt24/pocket-voices (trained on synthetic speech) | Apache-2.0 |
+| Man, China | tiny-voca | datmt24/pocket-voices (trained on synthetic speech) | Apache-2.0 |
 | Huayan, China | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
 
 ## Czech (Čeština)
@@ -128,15 +137,30 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
-| Nathalie, Belgium | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+| Woman, Netherlands | tiny-voca | dennismaij/tiny-voca-multilingual | Apache-2.0 |
 | Pim, Netherlands | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+| Nathalie, Belgium | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+| Man, Netherlands | tiny-voca | dennismaij/tiny-voca-multilingual | Apache-2.0 |
 
 ## English
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
 | Assistant, man, United States | tiny-voca | oddadmix/tiny-voca-english (trained on synthetic speech) | Apache-2.0 |
+| Fiato, man, United States | tiny-voca | cfahlgren1/fiato | Apache-2.0 |
+| Micro story, man, United States | tiny-voca | oddadmix/micro-voca-english | Apache-2.0 |
+| Micro story, woman, United States | tiny-voca | oddadmix/micro-voca-english | Apache-2.0 |
+| Micro news, man, United States | tiny-voca | oddadmix/micro-voca-english | Apache-2.0 |
+| Pico, woman, United States | tiny-voca | SebastianBodza/tiny-voca-pico | Apache-2.0 |
+| Adam hd, United States | tiny-voca | Smit-TV/TinyVocaAndroid (en-kokoro-hd, tiny-voca + Vocos) | Apache-2.0 |
+| Hd48, man 2, United States | tiny-voca | mlntcandy/tiny-voca-hd (48 kHz) | Apache-2.0 |
+| Fiato, woman, United States | tiny-voca | cfahlgren1/fiato | Apache-2.0 |
+| Parlando, man 1, United States | tiny-voca | DanielSuncost/parlando-5m (neutral style) | Apache-2.0 |
+| Micro assistant, woman, United States | tiny-voca | oddadmix/micro-voca-english | Apache-2.0 |
+| Parlando, woman 2, United States | tiny-voca | DanielSuncost/parlando-5m (neutral style) | Apache-2.0 |
+| Micro assistant, man, United States | tiny-voca | oddadmix/micro-voca-english | Apache-2.0 |
 | Assistant, woman, United States | tiny-voca | oddadmix/tiny-voca-english (trained on synthetic speech) | Apache-2.0 |
+| Hd48, woman 2, United States | tiny-voca | mlntcandy/tiny-voca-hd (48 kHz) | Apache-2.0 |
 | Kale earl jazz, United States | Kitten | KaleComputer/kale-tts-1-tiny | Apache-2.0 |
 | Promo, man, United States | tiny-voca | oddadmix/tiny-voca-english (trained on synthetic speech) | Apache-2.0 |
 | Kale frankie detective, United States | Kitten | KaleComputer/kale-tts-1-tiny | Apache-2.0 |
@@ -144,7 +168,7 @@
 | Kale darlene rough, United States | Kitten | KaleComputer/kale-tts-1-tiny | Apache-2.0 |
 | Kale owen host, United States | Kitten | KaleComputer/kale-tts-1-tiny | Apache-2.0 |
 | Kale toby playful, United States | Kitten | KaleComputer/kale-tts-1-tiny | Apache-2.0 |
-| Ada, United States | Piper | abishek-aiml/ada-tts-english-4.5m (a voice designed with Qwen3-TTS) | Apache-2.0 |
+| Ada, United States | tiny-voca | abishek-aiml/ada-tts-english-4.5m (a voice designed with Qwen3-TTS) | Apache-2.0 |
 | Story, woman, United States | tiny-voca | oddadmix/tiny-voca-english (trained on synthetic speech) | Apache-2.0 |
 | Vincent, United States | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
 | Kale simone deep, United States | Kitten | KaleComputer/kale-tts-1-tiny | Apache-2.0 |
@@ -169,8 +193,6 @@
 | Edith, United States | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
 | Iris, United States | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
 | Azelma, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
-| Emma, woman 2, United States | tiny-voca | emma-en-20000 (tiny-voca architecture) | Free to share, by permission of the author (anonymous) |
-| Emma, man 2, United States | tiny-voca | emma-en-20000 (tiny-voca architecture) | Free to share, by permission of the author (anonymous) |
 | Hfc female, United States | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
 | Amy, United States | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
 | Rahul, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
@@ -180,20 +202,6 @@
 | Fenrir, United States | Kokoro | kirillvh/Kokoro-Turbo, on hexgrad/Kokoro-82M | Apache-2.0 |
 | Emma, Great Britain | Kokoro | kirillvh/Kokoro-Turbo, on hexgrad/Kokoro-82M | Apache-2.0 |
 | Fable, Great Britain | Kokoro | kirillvh/Kokoro-Turbo, on hexgrad/Kokoro-82M | Apache-2.0 |
-| Anna, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
-| Bill boerst, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC0 (Voice-Zero, LibriVox) |
-| Charles, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
-| Cosette, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY-NC 4.0 (Expresso) |
-| Eve, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
-| Fantine, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
-| George, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
-| Jean, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY-NC 4.0 (EARS) |
-| Marius, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC0 (Unmute voice donations) |
-| Mary, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
-| Michael, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
-| Paul, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
-| Peter yearsley, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC0 (Voice-Zero, LibriVox) |
-| Vera, United States | Pocket | Kyutai Pocket TTS 18M (english_18m_refl_2026-10) | model CC BY 4.0; voice CC BY 4.0 (VCTK) |
 | Woman 2, United States | tiny-voca | n4ze3m/tiny-voca (trained on Qwen3-TTS speech) | Apache-2.0 |
 | Man 2, United States | tiny-voca | n4ze3m/tiny-voca (trained on Qwen3-TTS speech) | Apache-2.0 |
 
@@ -217,6 +225,7 @@
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
 | Harri, Finland | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+| Man, Finland | tiny-voca | Zokker1/tiny-voca-fi-v4 | Apache-2.0 |
 
 ## French (Français)
 
@@ -239,9 +248,10 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
-| Man 2, Germany | Piper | SebastianBodza/Kartoffel-TinyVoca-Piko (trained on synthetic speech) | CC BY 4.0 |
-| Woman 2, Germany | Piper | SebastianBodza/Kartoffel-TinyVoca-Piko (trained on synthetic speech) | CC BY 4.0 |
-| Man 3, Germany | Piper | SebastianBodza/Kartoffel-TinyVoca-Piko (trained on synthetic speech) | CC BY 4.0 |
+| Man 4, Germany | tiny-voca | SebastianBodza/Kartoffel-TinyVoca-Nano (trained on synthetic speech) | CC BY 4.0 |
+| Man 2, Germany | tiny-voca | SebastianBodza/Kartoffel-TinyVoca-Piko (trained on synthetic speech) | CC BY 4.0 |
+| Woman 2, Germany | tiny-voca | SebastianBodza/Kartoffel-TinyVoca-Piko (trained on synthetic speech) | CC BY 4.0 |
+| Man 3, Germany | tiny-voca | SebastianBodza/Kartoffel-TinyVoca-Piko (trained on synthetic speech) | CC BY 4.0 |
 | Lukas, Germany | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
 | Mia, Germany | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
 | Paul, Germany | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
@@ -265,12 +275,19 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
+| Yash, India | tiny-voca | YashDayani/gujarati-tts | CC BY-SA 4.0 |
 | Indic, India | tiny-voca | RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa) | CC-BY-4.0 |
 | Nita, India | Piper | IhorShevchuk/piper-voice-gu-nita (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
 | Google, India | Piper | OpenSLR 78 (Google) | CC-BY-SA-4.0 |
+| Jahnavi, India | tiny-voca | Hansda/gujarati-voice-compact | Apache-2.0 |
 | Ninada, man, India | Rasa | gnumanth/ninada (trained on AI4Bharat Rasa) | CC BY 4.0 |
-| Jay, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
 | Hetal, India | SYSPIN | SYSPIN (IISc SPIRE Lab) | MIT |
+
+## Hebrew (עברית)
+
+| Voice | Family | Made by | Licence |
+|---|---|---|---|
+| Man, Israel | tiny-voca | buzagloidan/tiny-voca-he | Apache-2.0 |
 
 ## Hindi (हिन्दी)
 
@@ -310,8 +327,8 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
-| Woman, Italy | Piper | OfficinePixel/vocina (trained on synthetic speech) | Apache-2.0 |
-| Man, Italy | Piper | OfficinePixel/vocina (trained on synthetic speech) | Apache-2.0 |
+| Woman, Italy | tiny-voca | OfficinePixel/vocina (trained on synthetic speech) | Apache-2.0 |
+| Man, Italy | tiny-voca | OfficinePixel/vocina (trained on synthetic speech) | Apache-2.0 |
 | Davide, Italy | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
 | Serena, Italy | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-4.0 |
 | Francesca, Italy | Kitten | KittenML/kitten-tts-2-nano | Apache-2.0 |
@@ -323,6 +340,8 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
+| Professor, Japan | tiny-voca | tecra-H/chibi-tts-professor-c (chibi-tts by Simulacra) | Apache-2.0 |
+| Sae, Japan | tiny-voca | uchinoko70/voice-park (chibi-tts by Simulacra) | Apache-2.0 |
 | Woman, Japan | tiny-voca | gachimoto/tiny-voca-ja (trained on synthetic speech) | Apache-2.0 |
 | Man, Japan | tiny-voca | gachimoto/tiny-voca-ja (trained on synthetic speech) | Apache-2.0 |
 
@@ -341,15 +360,16 @@
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
 | Woman, Kazakhstan | tiny-voca | Smit-TV/tiny-voca-kazakh | CC BY 4.0 |
-| Man, Kazakhstan | tiny-voca | Smit-TV/tiny-voca-kazakh | CC BY 4.0 |
+| Raya hd, Kazakhstan | tiny-voca | Smit-TV/TinyVocaAndroid (kk-hd, ISSAI KazakhTTS) | CC BY 4.0 |
 | Issai, Kazakhstan | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-4.0 |
+| Man, Kazakhstan | tiny-voca | Smit-TV/tiny-voca-kazakh | CC BY 4.0 |
 
 ## Korean (한국어)
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
-| Man, South Korea | Pocket | datmt24/pocket-voices (trained on synthetic speech) | Apache-2.0 |
-| Woman, South Korea | Pocket | datmt24/pocket-voices (trained on synthetic speech) | Apache-2.0 |
+| Man, South Korea | tiny-voca | datmt24/pocket-voices (trained on synthetic speech) | Apache-2.0 |
+| Woman, South Korea | tiny-voca | datmt24/pocket-voices (trained on synthetic speech) | Apache-2.0 |
 | Kss, South Korea | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
 
 ## Kurdish (Kurmancî)
@@ -398,6 +418,7 @@
 |---|---|---|---|
 | Indic, India | tiny-voca | RL10x/tiny-voca-indic-30m (trained on AI4Bharat Rasa) | CC-BY-4.0 |
 | Arjun, India | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
+| Jahnavi, India | tiny-voca | Hansda/malayalam-voice-compact | Apache-2.0 |
 | Meera, India | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
 
 ## Manipuri (ꯃꯤꯇꯩꯂꯣꯟ)
@@ -440,7 +461,14 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
+| Gosia, Poland | tiny-voca | Damaon/slyszeglosy-v2-glosy (Mozilla Common Voice, CC0) | Apache-2.0 |
+| Celina, Poland | tiny-voca | Damaon/slyszeglosy-v2-glosy (Mozilla Common Voice, CC0) | Apache-2.0 |
+| Ewa, Poland | tiny-voca | Damaon/slyszeglosy-v2-glosy (Mozilla Common Voice, CC0) | Apache-2.0 |
+| Fela, Poland | tiny-voca | Damaon/slyszeglosy-v2-glosy (Mozilla Common Voice, CC0) | Apache-2.0 |
+| Mc, Poland | tiny-voca | Damaon/slyszeglosy-v2 | Apache-2.0 |
 | Mc speech, Poland | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
+| Iza, Poland | tiny-voca | Damaon/slyszeglosy-v2-glosy (Mozilla Common Voice, CC0) | Apache-2.0 |
+| Agata, Poland | tiny-voca | Damaon/slyszeglosy-v2-glosy (Mozilla Common Voice, CC0) | Apache-2.0 |
 | Gosia, Poland | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0 |
 
 ## Portuguese (Português)
@@ -483,9 +511,9 @@
 | Natasha, Russia | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC BY 4.0 |
 | Irina, Russia | Piper | rhasspy/piper-voices (INT8: animeshahilya) | see the voice's MODEL_CARD in rhasspy/piper-voices |
 | Ruslan, Russia | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-NC-SA-4.0 |
+| Elena soboleva, Russia | tiny-voca | Smit-TV/TinyVocaAndroid (RHVoice recordings with permission) | GPL-3.0 |
 | Woman, Russia | tiny-voca | egnch/tiny-voca-ru (trained on Qwen3-TTS speech) | Apache-2.0 (training data egnch/tiny-voca-ru-dataset: CC BY 4.0) |
 | Man, Russia | tiny-voca | egnch/tiny-voca-ru (trained on Qwen3-TTS speech) | Apache-2.0 (training data egnch/tiny-voca-ru-dataset: CC BY 4.0) |
-| Emma, Russia | tiny-voca | emma-ru (tiny-voca architecture) | Free to share, by permission of the author (anonymous) |
 | Tiny vanya, man, Russia | tiny-voca | region23/tiny-vanya (trained on Qwen3-TTS speech) | OpenRAIL (Dialogs; use restrictions apply), code Apache-2.0 |
 
 ## Sanskrit (संस्कृतम्)
@@ -511,6 +539,8 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
+| Woman, Sri Lanka | tiny-voca | eminduperera/tiny-voca-sinhala | GPL-3.0 |
+| Man, Sri Lanka | tiny-voca | eminduperera/tiny-voca-sinhala | GPL-3.0 |
 | Google, Sri Lanka | Piper | OpenSLR 30 (Google) | CC-BY-SA-4.0 |
 | Dilu, Sri Lanka | Piper | chaturadilan (INT8: animeshahilya) | MIT |
 | Sinhala, Sri Lanka | Piper | chan4lk (INT8: animeshahilya) | MIT |
@@ -531,10 +561,18 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
-| Woman, Spain | tiny-voca | marcosmaceo/tiny-voca-es (trained on Qwen3-TTS speech) | Apache-2.0 |
+| Latam, man 2, United States | tiny-voca | LutheranInstitute/tiny-voca-latam (tiny-voca-es by marcosmaceo) | Apache-2.0 |
 | Man, Spain | tiny-voca | marcosmaceo/tiny-voca-es (trained on Qwen3-TTS speech) | Apache-2.0 |
-| Claude, Mexico | Piper | rhasspy/piper-voices (INT8: animeshahilya) | Apache-2.0 |
+| Mv, woman 2, Spain | tiny-voca | ElMariones/mini-voz | Apache-2.0 |
+| Mv, woman 1, Spain | tiny-voca | ElMariones/mini-voz | Apache-2.0 |
+| Latam, woman 2, United States | tiny-voca | LutheranInstitute/tiny-voca-latam (tiny-voca-es by marcosmaceo) | Apache-2.0 |
+| Mv, man 1, Spain | tiny-voca | ElMariones/mini-voz | Apache-2.0 |
+| Mv, man 2, Spain | tiny-voca | ElMariones/mini-voz | Apache-2.0 |
+| Woman, Spain | tiny-voca | marcosmaceo/tiny-voca-es (trained on Qwen3-TTS speech) | Apache-2.0 |
+| Mx1, Mexico | tiny-voca | larsboesen-prog/tiny-speech (designed voice) | Apache-2.0 |
+| Latam, woman, United States | tiny-voca | EmmanuelRiveros/tiny-voca-es-419 | Apache-2.0 |
 | Sharvard, Spain | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC-BY-3.0 |
+| Claude, Mexico | Piper | rhasspy/piper-voices (INT8: animeshahilya) | Apache-2.0 |
 
 ## Swahili (Kiswahili)
 
@@ -617,8 +655,12 @@
 
 | Voice | Family | Made by | Licence |
 |---|---|---|---|
-| Nilufar, Uzbekistan | Piper | repli-ai/nano-uzbek-tts | Apache-2.0 |
-| Bekzod, Uzbekistan | Piper | repli-ai/nano-uzbek-tts | Apache-2.0 |
+| Lumo bekzod, Uzbekistan | tiny-voca | repli-ai/lumo-uzbek-tts (Basyra Agent) | Apache-2.0 |
+| Bekzod, Uzbekistan | tiny-voca | repli-ai/nano-uzbek-tts | Apache-2.0 |
+| Lumo jasur, Uzbekistan | tiny-voca | repli-ai/lumo-uzbek-tts (Basyra Agent) | Apache-2.0 |
+| Lumo nilufar, Uzbekistan | tiny-voca | repli-ai/lumo-uzbek-tts (Basyra Agent) | Apache-2.0 |
+| Lumo madina, Uzbekistan | tiny-voca | repli-ai/lumo-uzbek-tts (Basyra Agent) | Apache-2.0 |
+| Nilufar, Uzbekistan | tiny-voca | repli-ai/nano-uzbek-tts | Apache-2.0 |
 | Cv30fd02, Uzbekistan | Piper | rhasspy/piper-voices (INT8: animeshahilya) | CC0-1.0 |
 
 ## Vietnamese (Tiếng Việt)
