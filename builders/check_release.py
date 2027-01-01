@@ -64,7 +64,7 @@ def companions(value):
 def main():
 	espeak = sys.argv[1]
 	voices = {}
-	for name in ("extra_voices.json", "pocket_voices.json"):
+	for name in ("extra_voices.json", "pocket_voices.json", "personal_voices.json"):
 		with open(os.path.join(espeak, ASSETS, name), encoding="utf-8") as f:
 			voices.update(json.load(f))
 	wanted, problems, configs = {}, [], []  # path -> (size, md5)
@@ -76,6 +76,10 @@ def main():
 			if path.endswith(".json"):
 				configs.append((path, new[1]))
 		wanted[f"samples-v1/{key}.mp3"] = (0, None)
+	with open(os.path.join(espeak, ASSETS, "phonon_voices.json"), encoding="utf-8") as f:
+		for key, voice in json.load(f).items():
+			if not voice.get("sample"):  # its makers have none: the app plays ours
+				wanted[f"samples-v1/{key}.mp3"] = (0, None)
 	with ThreadPoolExecutor(8) as pool:
 		for (path, _md5), data in zip(configs, pool.map(lambda c: read_config(*c), configs)):
 			if data is None:

@@ -37,14 +37,15 @@ LOCAL = {"syspin-v2": BASE / "work/syspin-v2", "rasa-v2": BASE / "work/rasa-v2",
          "tinyvc-v1": BASE / "work/tinyvc-v1",
          "tinyvc-v2": BASE / "work/tinyvc-v2",
          "int8-v6": BASE / "work/int8-v6",
-         "int8-v7": BASE / "work/int8-v7", "int8-v8": BASE / "work/int8-v8",
+         "int8-v7": BASE / "work/int8-v7", "int8-v8": BASE / "work/int8-v8", "int8-v9": BASE / "work/int8-v9",
          "paradee-v1": BASE / "work/paradee-v1",
          "tinyindic-v1": BASE / "work/tinyindic-v1", "tinyindic-v2": BASE / "work/tinyindic-v2",
          "tinyvanya-v1": BASE / "work/tinyvanya-v1", "ckb-v1": BASE / "work/ckb-v1",
          "emma-v1": BASE / "work/emma-v1", "fast-v1": BASE / "work/fast-v1",
          "community-v1": BASE / "work/community-v1", "kitten-v3": BASE / "work/kitten-v3",
          "kitten-v4": BASE / "work/kitten-v4", "community-v2": BASE / "work/community-v2",
-         "ninada-v1": BASE / "work/ninada-v1"}
+         "ninada-v1": BASE / "work/ninada-v1", "phoebe-v1": BASE / "work/phoebe-v1",
+         "personal-v1": BASE / "work/personal-v1"}
 # RL10x/tiny-voca-indic-30m checkout (its front end, text_m22), for the Indic voices
 INDIC_REPO = os.environ.get("TINY_INDIC_REPO", "C:/tmp/rl10x-indic-87dac47")
 # Mirrors PiperVoiceConfig.HISSY and PiperAudio (TrebleCut, quiet start).
@@ -53,13 +54,15 @@ HISSY = {"gu_IN-hetal-medium", "gu_IN-hetal-compact", "en_IN-priya-medium", "en_
 
 # PiperVoiceConfig.DEFAULT_SPEAKER: the best speaker, where the voice's own settings do not say
 SPEAKER = {"af_ZA-google-medium": 7, "ku_TR-berfin_renas-medium": 1, "si_LK-google-medium": 1}
+# The Lithuanian and Tatar voices' samples are Piper's own recordings (rhasspy.github.io/piper-samples): the first
+# need their own phonemizer, and the app has no Tatar sample sentence.
 # With the vowel marks the app adds (Tashkeel)
 TEXT = {"ar_JO-clartts-medium": "هٰذِهِ عَيِّنَةٌ مِنَ النَّصِّ الَّذِي تَمَّ نُطْقُهُ فِي الْعَرَبِيَّةِ"}
 
 
 def sample_text(app, family, native):
     """The app's R.string.sample_text for the language, as SpeechSynthesis.getSampleText fills it."""
-    old = {"he": "iw", "id": "in"}.get(family, family)  # Android's names
+    old = {"he": "iw", "id": "in", "no": "nb"}.get(family, family)  # Android's names
     for d in (f"values-{old}", f"values-b+{family}", "values"):
         f = app / "res" / d / "strings.xml"
         if f.is_file():
@@ -146,7 +149,9 @@ def main():
         key=lambda p: (p / "src" / "Debug" / "espeak-ng.exe").stat().st_mtime,
     )
     espeak = (espeak_build / "src" / "Debug" / "espeak-ng.exe", espeak_build)
-    catalog = json.loads((app / "assets" / "piper" / "extra_voices.json").read_text(encoding="utf-8"))
+    catalog = {}
+    for name in ("extra_voices.json", "personal_voices.json"):
+        catalog.update(json.loads((app / "assets" / "piper" / name).read_text(encoding="utf-8")))
     OUT.mkdir(exist_ok=True)
     ort.set_default_logger_severity(3)
     for key, v in catalog.items():

@@ -12,7 +12,7 @@ This project began with the RESPIN and SYSPIN voices, so its address still carri
 
 | Family | Languages | Releases | Made with |
 |---|---|---|---|
-| Piper | many | `int8-v1` to `int8-v8`, `fast-v1` (Natasha, Rapunzelina) | `build_small.py`, `build_refresh.py` |
+| Piper | many | `int8-v1` to `int8-v9`, `fast-v1` (Natasha, Rapunzelina) | `build_small.py`, `build_refresh.py`, `build_piper_rest.py` |
 | SYSPIN and Rasa | India | `int8-v1`, `piper-v2` (settings), `v1.0.0` (originals) | `export_respin_syspin_to_onnx.py`, `build_rasa_stock.py`, `build_compact.py`, `build_piper_configs.py` |
 | tiny-voca | English, German, Spanish, French, Arabic, Russian, Portuguese, Turkish, Swahili, Urdu, Greek, Italian, Persian, Vietnamese, Japanese, Indian languages | `fast-v1`, `community-v1` to `community-v3`; settings in `tinyvoca-v1`, `tinyvc-v1`, `tinyvc-v2`, `tinyru-v1`, `tinyurdu-v1`, `tinyindic-v1`, `tinyvanya-v1`, `emma-v1` | `build_tiny*.py`, `build_community.py` (its Japanese dictionary: `build_japanese_dict.py`), `build_community2.py`, `build_kartoffel.py`, `build_emma.py`, `build_fast.py`, `fast_tinyvoca.py` |
 | Kitten | English, German, Portuguese, Italian, Hindi | `kitten-v1`, `kitten-v2` | `build_kitten.py` |

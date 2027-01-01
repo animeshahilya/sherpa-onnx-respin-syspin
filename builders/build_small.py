@@ -275,6 +275,8 @@ def quantize(src, dst, half_decoder=False, matmul=False, half_text=False, half_o
     model.graph.initializer.extend(inits)
     del model.graph.node[:]
     model.graph.node.extend(list(widen.values()) + nodes)
+    for n in model.graph.node:
+        n.doc_string = ""  # the exporter's stack traces: 7.6 of 13.3 MB in some x_low voices
     onnx.save(model, str(dst))
 
 
